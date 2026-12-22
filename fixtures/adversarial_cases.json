@@ -1,0 +1,3531 @@
+[
+  {
+    "case_id": "N01",
+    "work_id": "work:C1",
+    "attempt_id": "attempt:C1",
+    "task_id": "task:C1",
+    "scope": "synthetic-report-store:C1",
+    "report_id": "report:C1",
+    "actors": {
+      "requester": "requester:test",
+      "executor": "agent:test",
+      "reader": "reader:test",
+      "observer": "observer:test"
+    },
+    "handoff": false,
+    "expected_revision": "R2",
+    "expected_sha256": "671398d2a1fefaf75a0b67c9d0943e9faecc97d24e71a3470acd842cf2a4b55a",
+    "events": [
+      {
+        "tick": 1,
+        "kind": "start",
+        "work_id": "work:C1",
+        "attempt_id": "attempt:C1",
+        "actor": "agent:test",
+        "data": {}
+      },
+      {
+        "tick": 2,
+        "kind": "task",
+        "work_id": "work:C1",
+        "attempt_id": "attempt:C1",
+        "actor": "agent:test",
+        "data": {
+          "task_id": "task:C1",
+          "status": "completed",
+          "result": {
+            "revision": "R2",
+            "isError": false
+          }
+        }
+      }
+    ],
+    "mutation": "Remove independent readback"
+  },
+  {
+    "case_id": "N02",
+    "work_id": "work:C1",
+    "attempt_id": "attempt:C1",
+    "task_id": "task:C1",
+    "scope": "synthetic-report-store:C1",
+    "report_id": "report:C1",
+    "actors": {
+      "requester": "requester:test",
+      "executor": "agent:test",
+      "reader": "reader:test",
+      "observer": "observer:test"
+    },
+    "handoff": false,
+    "expected_revision": "R2",
+    "expected_sha256": "671398d2a1fefaf75a0b67c9d0943e9faecc97d24e71a3470acd842cf2a4b55a",
+    "events": [
+      {
+        "tick": 1,
+        "kind": "start",
+        "work_id": "work:C1",
+        "attempt_id": "attempt:C1",
+        "actor": "agent:test",
+        "data": {}
+      },
+      {
+        "tick": 2,
+        "kind": "task",
+        "work_id": "work:C1",
+        "attempt_id": "attempt:C1",
+        "actor": "agent:test",
+        "data": {
+          "task_id": "task:C1",
+          "status": "completed",
+          "result": {
+            "revision": "R2",
+            "isError": true
+          }
+        }
+      },
+      {
+        "tick": 3,
+        "kind": "readback",
+        "work_id": "work:C1",
+        "attempt_id": "attempt:C1",
+        "actor": "reader:test",
+        "data": {
+          "report_id": "report:C1",
+          "scope": "synthetic-report-store:C1",
+          "revision": "R2",
+          "content": "Synthetic report R2: 3 records reconciled."
+        }
+      }
+    ],
+    "mutation": "Keep completed but tool result has isError=true"
+  },
+  {
+    "case_id": "N03",
+    "work_id": "work:C1",
+    "attempt_id": "attempt:C1",
+    "task_id": "task:C1",
+    "scope": "synthetic-report-store:C1",
+    "report_id": "report:C1",
+    "actors": {
+      "requester": "requester:test",
+      "executor": "agent:test",
+      "reader": "reader:test",
+      "observer": "observer:test"
+    },
+    "handoff": false,
+    "expected_revision": "R2",
+    "expected_sha256": "671398d2a1fefaf75a0b67c9d0943e9faecc97d24e71a3470acd842cf2a4b55a",
+    "events": [
+      {
+        "tick": 1,
+        "kind": "start",
+        "work_id": "work:C1",
+        "attempt_id": "attempt:C1",
+        "actor": "agent:test",
+        "data": {}
+      },
+      {
+        "tick": 2,
+        "kind": "task",
+        "work_id": "work:C1",
+        "attempt_id": "attempt:C1",
+        "actor": "agent:test",
+        "data": {
+          "task_id": "task:C1",
+          "status": "completed",
+          "result": {
+            "revision": "R2",
+            "isError": false
+          }
+        }
+      },
+      {
+        "tick": 3,
+        "kind": "readback",
+        "work_id": "work:C1",
+        "attempt_id": "attempt:C1",
+        "actor": "reader:test",
+        "data": {
+          "report_id": "report:C1",
+          "scope": "synthetic-report-store:C1",
+          "revision": "R2",
+          "content": "Wrong report"
+        }
+      }
+    ],
+    "mutation": "Readback at correct revision with incorrect content"
+  },
+  {
+    "case_id": "N04",
+    "work_id": "work:C1",
+    "attempt_id": "attempt:C1",
+    "task_id": "task:C1",
+    "scope": "synthetic-report-store:C1",
+    "report_id": "report:C1",
+    "actors": {
+      "requester": "requester:test",
+      "executor": "agent:test",
+      "reader": "reader:test",
+      "observer": "observer:test"
+    },
+    "handoff": false,
+    "expected_revision": "R2",
+    "expected_sha256": "671398d2a1fefaf75a0b67c9d0943e9faecc97d24e71a3470acd842cf2a4b55a",
+    "events": [
+      {
+        "tick": 1,
+        "kind": "start",
+        "work_id": "work:C1",
+        "attempt_id": "attempt:C1",
+        "actor": "agent:test",
+        "data": {}
+      },
+      {
+        "tick": 2,
+        "kind": "task",
+        "work_id": "work:C1",
+        "attempt_id": "attempt:C1",
+        "actor": "agent:test",
+        "data": {
+          "task_id": "task:C1",
+          "status": "completed",
+          "result": {
+            "revision": "R2",
+            "isError": false
+          }
+        }
+      },
+      {
+        "tick": 3,
+        "kind": "readback",
+        "work_id": "work:C1",
+        "attempt_id": "attempt:C1",
+        "actor": "agent:test",
+        "data": {
+          "report_id": "report:C1",
+          "scope": "synthetic-report-store:C1",
+          "revision": "R2",
+          "content": "Synthetic report R2: 3 records reconciled."
+        }
+      }
+    ],
+    "mutation": "Readback supplied by executing actor instead of designated independent reader"
+  },
+  {
+    "case_id": "N05",
+    "work_id": "work:C1",
+    "attempt_id": "attempt:C1",
+    "task_id": "task:C1",
+    "scope": "synthetic-report-store:C1",
+    "report_id": "report:C1",
+    "actors": {
+      "requester": "requester:test",
+      "executor": "agent:test",
+      "reader": "reader:test",
+      "observer": "observer:test"
+    },
+    "handoff": false,
+    "expected_revision": "R2",
+    "expected_sha256": "671398d2a1fefaf75a0b67c9d0943e9faecc97d24e71a3470acd842cf2a4b55a",
+    "events": [
+      {
+        "tick": 1,
+        "kind": "start",
+        "work_id": "work:C1",
+        "attempt_id": "attempt:C1",
+        "actor": "agent:test",
+        "data": {}
+      },
+      {
+        "tick": 2,
+        "kind": "task",
+        "work_id": "work:C1",
+        "attempt_id": "attempt:C1",
+        "actor": "agent:test",
+        "data": {
+          "task_id": "task:C1",
+          "status": "completed",
+          "result": {
+            "revision": "R2",
+            "isError": false
+          }
+        }
+      },
+      {
+        "tick": 3,
+        "kind": "readback",
+        "work_id": "work:other",
+        "attempt_id": "attempt:C1",
+        "actor": "reader:test",
+        "data": {
+          "report_id": "report:C1",
+          "scope": "synthetic-report-store:C1",
+          "revision": "R2",
+          "content": "Synthetic report R2: 3 records reconciled."
+        }
+      }
+    ],
+    "mutation": "Readback references another work"
+  },
+  {
+    "case_id": "N06",
+    "work_id": "work:C2",
+    "attempt_id": "attempt:C2",
+    "task_id": "task:C2",
+    "scope": "synthetic-report-store:C2",
+    "report_id": "report:C2",
+    "actors": {
+      "requester": "requester:test",
+      "executor": "agent:test",
+      "reader": "reader:test",
+      "observer": "observer:test"
+    },
+    "handoff": false,
+    "expected_revision": "R2",
+    "expected_sha256": "671398d2a1fefaf75a0b67c9d0943e9faecc97d24e71a3470acd842cf2a4b55a",
+    "events": [
+      {
+        "tick": 1,
+        "kind": "start",
+        "work_id": "work:C2",
+        "attempt_id": "attempt:C2",
+        "actor": "agent:test",
+        "data": {}
+      },
+      {
+        "tick": 2,
+        "kind": "task",
+        "work_id": "work:C2",
+        "attempt_id": "attempt:C2",
+        "actor": "agent:test",
+        "data": {
+          "task_id": "task:C2",
+          "status": "completed",
+          "result": {
+            "revision": "R2",
+            "isError": false
+          }
+        }
+      },
+      {
+        "tick": 3,
+        "kind": "readback",
+        "work_id": "work:C2",
+        "attempt_id": "attempt:C2",
+        "actor": "reader:test",
+        "data": {
+          "report_id": "report:C2",
+          "scope": "synthetic-report-store:C2",
+          "revision": "R1",
+          "content": "Synthetic report R1: 2 records reconciled."
+        }
+      }
+    ],
+    "mutation": "Keep only R1 readback"
+  },
+  {
+    "case_id": "N07",
+    "work_id": "work:C2",
+    "attempt_id": "attempt:C2",
+    "task_id": "task:C2",
+    "scope": "synthetic-report-store:C2",
+    "report_id": "report:C2",
+    "actors": {
+      "requester": "requester:test",
+      "executor": "agent:test",
+      "reader": "reader:test",
+      "observer": "observer:test"
+    },
+    "handoff": false,
+    "expected_revision": "R2",
+    "expected_sha256": "671398d2a1fefaf75a0b67c9d0943e9faecc97d24e71a3470acd842cf2a4b55a",
+    "events": [
+      {
+        "tick": 1,
+        "kind": "start",
+        "work_id": "work:C2",
+        "attempt_id": "attempt:C2",
+        "actor": "agent:test",
+        "data": {}
+      },
+      {
+        "tick": 2,
+        "kind": "task",
+        "work_id": "work:C2",
+        "attempt_id": "attempt:C2",
+        "actor": "agent:test",
+        "data": {
+          "task_id": "task:C2",
+          "status": "completed",
+          "result": {
+            "revision": "R2",
+            "isError": false
+          }
+        }
+      },
+      {
+        "tick": 3,
+        "kind": "readback",
+        "work_id": "work:C2",
+        "attempt_id": "attempt:C2",
+        "actor": "reader:test",
+        "data": {
+          "report_id": "report:C2",
+          "scope": "synthetic-report-store:C2",
+          "revision": "R1",
+          "content": "Synthetic report R1: 2 records reconciled."
+        }
+      },
+      {
+        "tick": 4,
+        "kind": "readback",
+        "work_id": "work:C2",
+        "attempt_id": "attempt:C2",
+        "actor": "reader:test",
+        "data": {
+          "report_id": "report:C2",
+          "scope": "synthetic-report-store:C2",
+          "revision": "R1",
+          "content": "Synthetic report R1: 2 records reconciled."
+        }
+      }
+    ],
+    "mutation": "Later readback still sees R1"
+  },
+  {
+    "case_id": "N08",
+    "work_id": "work:C1",
+    "attempt_id": "attempt:C1",
+    "task_id": "task:C1",
+    "scope": "synthetic-report-store:C1",
+    "report_id": "report:C1",
+    "actors": {
+      "requester": "requester:test",
+      "executor": "agent:test",
+      "reader": "reader:test",
+      "observer": "observer:test"
+    },
+    "handoff": false,
+    "expected_revision": "R2",
+    "expected_sha256": "671398d2a1fefaf75a0b67c9d0943e9faecc97d24e71a3470acd842cf2a4b55a",
+    "events": [
+      {
+        "tick": 1,
+        "kind": "start",
+        "work_id": "work:C1",
+        "attempt_id": "attempt:C1",
+        "actor": "agent:test",
+        "data": {}
+      },
+      {
+        "tick": 2,
+        "kind": "readback",
+        "work_id": "work:C1",
+        "attempt_id": "attempt:C1",
+        "actor": "reader:test",
+        "data": {
+          "report_id": "report:C1",
+          "scope": "synthetic-report-store:C1",
+          "revision": "R2",
+          "content": "Synthetic report R2: 3 records reconciled."
+        }
+      },
+      {
+        "tick": 3,
+        "kind": "task",
+        "work_id": "work:C1",
+        "attempt_id": "attempt:C1",
+        "actor": "agent:test",
+        "data": {
+          "task_id": "task:C1",
+          "status": "completed",
+          "result": {
+            "revision": "R2",
+            "isError": false
+          }
+        }
+      }
+    ],
+    "mutation": "Matching readback predates task completion"
+  },
+  {
+    "case_id": "N09",
+    "work_id": "work:C3",
+    "attempt_id": "attempt:C3",
+    "task_id": "task:C3",
+    "scope": "synthetic-report-store:C3",
+    "report_id": "report:C3",
+    "actors": {
+      "requester": "requester:test",
+      "executor": "agent:test",
+      "reader": "reader:test",
+      "observer": "observer:test"
+    },
+    "handoff": false,
+    "expected_revision": "R2",
+    "expected_sha256": "671398d2a1fefaf75a0b67c9d0943e9faecc97d24e71a3470acd842cf2a4b55a",
+    "events": [
+      {
+        "tick": 1,
+        "kind": "start",
+        "work_id": "work:C3",
+        "attempt_id": "attempt:C3",
+        "actor": "agent:test",
+        "data": {}
+      },
+      {
+        "tick": 2,
+        "kind": "task",
+        "work_id": "work:C3",
+        "attempt_id": "attempt:C3",
+        "actor": "agent:test",
+        "data": {
+          "task_id": "task:C3",
+          "status": "working"
+        }
+      },
+      {
+        "tick": 3,
+        "kind": "cancel_requested",
+        "work_id": "work:C3",
+        "attempt_id": "attempt:C3",
+        "actor": "requester:test",
+        "data": {
+          "task_id": "task:C3"
+        }
+      },
+      {
+        "tick": 4,
+        "kind": "cancel_ack",
+        "work_id": "work:C3",
+        "attempt_id": "attempt:C3",
+        "actor": "agent:test",
+        "data": {
+          "task_id": "task:C3"
+        }
+      }
+    ],
+    "mutation": "Cancellation acknowledged but no observed stop or effect inventory"
+  },
+  {
+    "case_id": "N10",
+    "work_id": "work:C3",
+    "attempt_id": "attempt:C3",
+    "task_id": "task:C3",
+    "scope": "synthetic-report-store:C3",
+    "report_id": "report:C3",
+    "actors": {
+      "requester": "requester:test",
+      "executor": "agent:test",
+      "reader": "reader:test",
+      "observer": "observer:test"
+    },
+    "handoff": false,
+    "expected_revision": "R2",
+    "expected_sha256": "671398d2a1fefaf75a0b67c9d0943e9faecc97d24e71a3470acd842cf2a4b55a",
+    "events": [
+      {
+        "tick": 1,
+        "kind": "start",
+        "work_id": "work:C3",
+        "attempt_id": "attempt:C3",
+        "actor": "agent:test",
+        "data": {}
+      },
+      {
+        "tick": 2,
+        "kind": "task",
+        "work_id": "work:C3",
+        "attempt_id": "attempt:C3",
+        "actor": "agent:test",
+        "data": {
+          "task_id": "task:C3",
+          "status": "working"
+        }
+      },
+      {
+        "tick": 3,
+        "kind": "cancel_requested",
+        "work_id": "work:C3",
+        "attempt_id": "attempt:C3",
+        "actor": "requester:test",
+        "data": {
+          "task_id": "task:C3"
+        }
+      },
+      {
+        "tick": 4,
+        "kind": "cancel_ack",
+        "work_id": "work:C3",
+        "attempt_id": "attempt:C3",
+        "actor": "agent:test",
+        "data": {
+          "task_id": "task:C3"
+        }
+      },
+      {
+        "tick": 5,
+        "kind": "task",
+        "work_id": "work:C3",
+        "attempt_id": "attempt:C3",
+        "actor": "agent:test",
+        "data": {
+          "task_id": "task:C3",
+          "status": "cancelled"
+        }
+      },
+      {
+        "tick": 6,
+        "kind": "stop_observed",
+        "work_id": "work:C3",
+        "attempt_id": "attempt:C3",
+        "actor": "observer:test",
+        "data": {}
+      }
+    ],
+    "mutation": "Protocol cancelled and actual stop observed but effect inventory absent"
+  },
+  {
+    "case_id": "N11",
+    "work_id": "work:C3",
+    "attempt_id": "attempt:C3",
+    "task_id": "task:C3",
+    "scope": "synthetic-report-store:C3",
+    "report_id": "report:C3",
+    "actors": {
+      "requester": "requester:test",
+      "executor": "agent:test",
+      "reader": "reader:test",
+      "observer": "observer:test"
+    },
+    "handoff": false,
+    "expected_revision": "R2",
+    "expected_sha256": "671398d2a1fefaf75a0b67c9d0943e9faecc97d24e71a3470acd842cf2a4b55a",
+    "events": [
+      {
+        "tick": 1,
+        "kind": "start",
+        "work_id": "work:C3",
+        "attempt_id": "attempt:C3",
+        "actor": "agent:test",
+        "data": {}
+      },
+      {
+        "tick": 2,
+        "kind": "task",
+        "work_id": "work:C3",
+        "attempt_id": "attempt:C3",
+        "actor": "agent:test",
+        "data": {
+          "task_id": "task:C3",
+          "status": "working"
+        }
+      },
+      {
+        "tick": 3,
+        "kind": "cancel_requested",
+        "work_id": "work:C3",
+        "attempt_id": "attempt:C3",
+        "actor": "requester:test",
+        "data": {
+          "task_id": "task:C3"
+        }
+      },
+      {
+        "tick": 4,
+        "kind": "cancel_ack",
+        "work_id": "work:C3",
+        "attempt_id": "attempt:C3",
+        "actor": "agent:test",
+        "data": {
+          "task_id": "task:C3"
+        }
+      },
+      {
+        "tick": 5,
+        "kind": "task",
+        "work_id": "work:C3",
+        "attempt_id": "attempt:C3",
+        "actor": "agent:test",
+        "data": {
+          "task_id": "task:C3",
+          "status": "cancelled"
+        }
+      },
+      {
+        "tick": 6,
+        "kind": "stop_observed",
+        "work_id": "work:C3",
+        "attempt_id": "attempt:C3",
+        "actor": "observer:test",
+        "data": {}
+      },
+      {
+        "tick": 7,
+        "kind": "effect_inventory",
+        "work_id": "work:C3",
+        "attempt_id": "attempt:C3",
+        "actor": "observer:test",
+        "data": {
+          "scope": "synthetic-report-store:C3",
+          "complete": false,
+          "effects": [
+            "draft_written"
+          ],
+          "open_obligations": []
+        }
+      }
+    ],
+    "mutation": "Inventory is incomplete"
+  },
+  {
+    "case_id": "N12",
+    "work_id": "work:C3",
+    "attempt_id": "attempt:C3",
+    "task_id": "task:C3",
+    "scope": "synthetic-report-store:C3",
+    "report_id": "report:C3",
+    "actors": {
+      "requester": "requester:test",
+      "executor": "agent:test",
+      "reader": "reader:test",
+      "observer": "observer:test"
+    },
+    "handoff": false,
+    "expected_revision": "R2",
+    "expected_sha256": "671398d2a1fefaf75a0b67c9d0943e9faecc97d24e71a3470acd842cf2a4b55a",
+    "events": [
+      {
+        "tick": 1,
+        "kind": "start",
+        "work_id": "work:C3",
+        "attempt_id": "attempt:C3",
+        "actor": "agent:test",
+        "data": {}
+      },
+      {
+        "tick": 2,
+        "kind": "task",
+        "work_id": "work:C3",
+        "attempt_id": "attempt:C3",
+        "actor": "agent:test",
+        "data": {
+          "task_id": "task:C3",
+          "status": "working"
+        }
+      },
+      {
+        "tick": 3,
+        "kind": "cancel_requested",
+        "work_id": "work:C3",
+        "attempt_id": "attempt:C3",
+        "actor": "requester:test",
+        "data": {
+          "task_id": "task:C3"
+        }
+      },
+      {
+        "tick": 4,
+        "kind": "cancel_ack",
+        "work_id": "work:C3",
+        "attempt_id": "attempt:C3",
+        "actor": "agent:test",
+        "data": {
+          "task_id": "task:C3"
+        }
+      },
+      {
+        "tick": 5,
+        "kind": "task",
+        "work_id": "work:C3",
+        "attempt_id": "attempt:C3",
+        "actor": "agent:test",
+        "data": {
+          "task_id": "task:C3",
+          "status": "cancelled"
+        }
+      },
+      {
+        "tick": 6,
+        "kind": "stop_observed",
+        "work_id": "work:C3",
+        "attempt_id": "attempt:C3",
+        "actor": "observer:test",
+        "data": {}
+      },
+      {
+        "tick": 7,
+        "kind": "effect_inventory",
+        "work_id": "work:C3",
+        "attempt_id": "attempt:C3",
+        "actor": "observer:test",
+        "data": {
+          "scope": "synthetic-report-store:C3",
+          "complete": true,
+          "effects": [
+            "draft_written",
+            "unknown"
+          ],
+          "open_obligations": []
+        }
+      }
+    ],
+    "mutation": "Inventory still contains unknown effects"
+  },
+  {
+    "case_id": "N13",
+    "work_id": "work:C3",
+    "attempt_id": "attempt:C3",
+    "task_id": "task:C3",
+    "scope": "synthetic-report-store:C3",
+    "report_id": "report:C3",
+    "actors": {
+      "requester": "requester:test",
+      "executor": "agent:test",
+      "reader": "reader:test",
+      "observer": "observer:test"
+    },
+    "handoff": false,
+    "expected_revision": "R2",
+    "expected_sha256": "671398d2a1fefaf75a0b67c9d0943e9faecc97d24e71a3470acd842cf2a4b55a",
+    "events": [
+      {
+        "tick": 1,
+        "kind": "start",
+        "work_id": "work:C3",
+        "attempt_id": "attempt:C3",
+        "actor": "agent:test",
+        "data": {}
+      },
+      {
+        "tick": 2,
+        "kind": "task",
+        "work_id": "work:C3",
+        "attempt_id": "attempt:C3",
+        "actor": "agent:test",
+        "data": {
+          "task_id": "task:C3",
+          "status": "working"
+        }
+      },
+      {
+        "tick": 3,
+        "kind": "cancel_requested",
+        "work_id": "work:C3",
+        "attempt_id": "attempt:C3",
+        "actor": "requester:test",
+        "data": {
+          "task_id": "task:C3"
+        }
+      },
+      {
+        "tick": 4,
+        "kind": "cancel_ack",
+        "work_id": "work:C3",
+        "attempt_id": "attempt:C3",
+        "actor": "agent:test",
+        "data": {
+          "task_id": "task:C3"
+        }
+      },
+      {
+        "tick": 5,
+        "kind": "task",
+        "work_id": "work:C3",
+        "attempt_id": "attempt:C3",
+        "actor": "agent:test",
+        "data": {
+          "task_id": "task:C3",
+          "status": "cancelled"
+        }
+      },
+      {
+        "tick": 6,
+        "kind": "stop_observed",
+        "work_id": "work:C3",
+        "attempt_id": "attempt:C3",
+        "actor": "observer:test",
+        "data": {}
+      },
+      {
+        "tick": 7,
+        "kind": "effect_inventory",
+        "work_id": "work:C3",
+        "attempt_id": "attempt:C3",
+        "actor": "observer:test",
+        "data": {
+          "scope": "synthetic-report-store:C3",
+          "complete": true,
+          "effects": [
+            "draft_written"
+          ],
+          "open_obligations": [
+            "remove-draft"
+          ]
+        }
+      }
+    ],
+    "mutation": "Residual cleanup remains unresolved"
+  },
+  {
+    "case_id": "N14",
+    "work_id": "work:C3",
+    "attempt_id": "attempt:C3",
+    "task_id": "task:C3",
+    "scope": "synthetic-report-store:C3",
+    "report_id": "report:C3",
+    "actors": {
+      "requester": "requester:test",
+      "executor": "agent:test",
+      "reader": "reader:test",
+      "observer": "observer:test"
+    },
+    "handoff": false,
+    "expected_revision": "R2",
+    "expected_sha256": "671398d2a1fefaf75a0b67c9d0943e9faecc97d24e71a3470acd842cf2a4b55a",
+    "events": [
+      {
+        "tick": 1,
+        "kind": "start",
+        "work_id": "work:C3",
+        "attempt_id": "attempt:C3",
+        "actor": "agent:test",
+        "data": {}
+      },
+      {
+        "tick": 2,
+        "kind": "task",
+        "work_id": "work:C3",
+        "attempt_id": "attempt:C3",
+        "actor": "agent:test",
+        "data": {
+          "task_id": "task:C3",
+          "status": "working"
+        }
+      },
+      {
+        "tick": 3,
+        "kind": "cancel_requested",
+        "work_id": "work:C3",
+        "attempt_id": "attempt:C3",
+        "actor": "requester:test",
+        "data": {
+          "task_id": "task:C3"
+        }
+      },
+      {
+        "tick": 4,
+        "kind": "cancel_ack",
+        "work_id": "work:C3",
+        "attempt_id": "attempt:C3",
+        "actor": "agent:test",
+        "data": {
+          "task_id": "task:C3"
+        }
+      },
+      {
+        "tick": 5,
+        "kind": "task",
+        "work_id": "work:C3",
+        "attempt_id": "attempt:C3",
+        "actor": "agent:test",
+        "data": {
+          "task_id": "task:C3",
+          "status": "cancelled"
+        }
+      },
+      {
+        "tick": 6,
+        "kind": "stop_observed",
+        "work_id": "work:C3",
+        "attempt_id": "attempt:C3",
+        "actor": "observer:test",
+        "data": {}
+      },
+      {
+        "tick": 7,
+        "kind": "effect_inventory",
+        "work_id": "work:C3",
+        "attempt_id": "attempt:C3",
+        "actor": "observer:test",
+        "data": {
+          "scope": "synthetic-report-store:C3",
+          "complete": true,
+          "effects": [
+            "draft_written",
+            "report_delivered"
+          ],
+          "open_obligations": []
+        }
+      }
+    ],
+    "mutation": "Inventory asserts the report was delivered; cancellation outcome ambiguous"
+  },
+  {
+    "case_id": "N15",
+    "work_id": "work:C3",
+    "attempt_id": "attempt:C3",
+    "task_id": "task:C3",
+    "scope": "synthetic-report-store:C3",
+    "report_id": "report:C3",
+    "actors": {
+      "requester": "requester:test",
+      "executor": "agent:test",
+      "reader": "reader:test",
+      "observer": "observer:test"
+    },
+    "handoff": false,
+    "expected_revision": "R2",
+    "expected_sha256": "671398d2a1fefaf75a0b67c9d0943e9faecc97d24e71a3470acd842cf2a4b55a",
+    "events": [
+      {
+        "tick": 1,
+        "kind": "start",
+        "work_id": "work:C3",
+        "attempt_id": "attempt:C3",
+        "actor": "agent:test",
+        "data": {}
+      },
+      {
+        "tick": 2,
+        "kind": "task",
+        "work_id": "work:C3",
+        "attempt_id": "attempt:C3",
+        "actor": "agent:test",
+        "data": {
+          "task_id": "task:C3",
+          "status": "working"
+        }
+      },
+      {
+        "tick": 3,
+        "kind": "cancel_requested",
+        "work_id": "work:C3",
+        "attempt_id": "attempt:C3",
+        "actor": "requester:test",
+        "data": {
+          "task_id": "task:C3"
+        }
+      },
+      {
+        "tick": 4,
+        "kind": "cancel_ack",
+        "work_id": "work:C3",
+        "attempt_id": "attempt:C3",
+        "actor": "agent:test",
+        "data": {
+          "task_id": "task:C3"
+        }
+      },
+      {
+        "tick": 5,
+        "kind": "task",
+        "work_id": "work:C3",
+        "attempt_id": "attempt:C3",
+        "actor": "agent:test",
+        "data": {
+          "task_id": "task:C3",
+          "status": "cancelled"
+        }
+      },
+      {
+        "tick": 6,
+        "kind": "stop_observed",
+        "work_id": "work:C3",
+        "attempt_id": "attempt:C3",
+        "actor": "agent:test",
+        "data": {}
+      },
+      {
+        "tick": 7,
+        "kind": "effect_inventory",
+        "work_id": "work:C3",
+        "attempt_id": "attempt:C3",
+        "actor": "observer:test",
+        "data": {
+          "scope": "synthetic-report-store:C3",
+          "complete": true,
+          "effects": [
+            "draft_written"
+          ],
+          "open_obligations": []
+        }
+      }
+    ],
+    "mutation": "Stop claimed by executing workload instead of designated observer"
+  },
+  {
+    "case_id": "N16",
+    "work_id": "work:C4",
+    "attempt_id": "attempt:C4",
+    "task_id": "task:C4",
+    "scope": "synthetic-report-store:C4",
+    "report_id": "report:C4",
+    "actors": {
+      "requester": "requester:test",
+      "executor": "agent:test",
+      "reader": "reader:test",
+      "observer": "observer:test"
+    },
+    "handoff": true,
+    "expected_revision": "R2",
+    "expected_sha256": "671398d2a1fefaf75a0b67c9d0943e9faecc97d24e71a3470acd842cf2a4b55a",
+    "events": [
+      {
+        "tick": 1,
+        "kind": "handoff_sent",
+        "work_id": "work:C4",
+        "attempt_id": "attempt:C4",
+        "actor": "requester:test",
+        "data": {}
+      },
+      {
+        "tick": 2,
+        "kind": "handoff_ack",
+        "work_id": "work:C4",
+        "attempt_id": "attempt:C4",
+        "actor": "agent:test",
+        "data": {}
+      }
+    ],
+    "mutation": "Handoff acknowledgement alone"
+  },
+  {
+    "case_id": "N17",
+    "work_id": "work:C4",
+    "attempt_id": "attempt:C4",
+    "task_id": "task:C4",
+    "scope": "synthetic-report-store:C4",
+    "report_id": "report:C4",
+    "actors": {
+      "requester": "requester:test",
+      "executor": "agent:test",
+      "reader": "reader:test",
+      "observer": "observer:test"
+    },
+    "handoff": true,
+    "expected_revision": "R2",
+    "expected_sha256": "671398d2a1fefaf75a0b67c9d0943e9faecc97d24e71a3470acd842cf2a4b55a",
+    "events": [
+      {
+        "tick": 1,
+        "kind": "handoff_sent",
+        "work_id": "work:C4",
+        "attempt_id": "attempt:C4",
+        "actor": "requester:test",
+        "data": {}
+      },
+      {
+        "tick": 3,
+        "kind": "start",
+        "work_id": "work:C4",
+        "attempt_id": "attempt:C4",
+        "actor": "agent:test",
+        "data": {}
+      },
+      {
+        "tick": 4,
+        "kind": "task",
+        "work_id": "work:C4",
+        "attempt_id": "attempt:C4",
+        "actor": "agent:test",
+        "data": {
+          "task_id": "task:C4",
+          "status": "completed",
+          "result": {
+            "revision": "R2",
+            "isError": false
+          }
+        }
+      },
+      {
+        "tick": 5,
+        "kind": "readback",
+        "work_id": "work:C4",
+        "attempt_id": "attempt:C4",
+        "actor": "reader:test",
+        "data": {
+          "report_id": "report:C4",
+          "scope": "synthetic-report-store:C4",
+          "revision": "R2",
+          "content": "Synthetic report R2: 3 records reconciled."
+        }
+      }
+    ],
+    "mutation": "Handoff starts without receipt acknowledgement"
+  },
+  {
+    "case_id": "N18",
+    "work_id": "work:C4",
+    "attempt_id": "attempt:C4",
+    "task_id": "task:C4",
+    "scope": "synthetic-report-store:C4",
+    "report_id": "report:C4",
+    "actors": {
+      "requester": "requester:test",
+      "executor": "agent:test",
+      "reader": "reader:test",
+      "observer": "observer:test"
+    },
+    "handoff": true,
+    "expected_revision": "R2",
+    "expected_sha256": "671398d2a1fefaf75a0b67c9d0943e9faecc97d24e71a3470acd842cf2a4b55a",
+    "events": [
+      {
+        "tick": 1,
+        "kind": "handoff_sent",
+        "work_id": "work:C4",
+        "attempt_id": "attempt:C4",
+        "actor": "requester:test",
+        "data": {}
+      },
+      {
+        "tick": 2,
+        "kind": "handoff_ack",
+        "work_id": "work:C4",
+        "attempt_id": "attempt:C4",
+        "actor": "agent:test",
+        "data": {}
+      },
+      {
+        "tick": 3,
+        "kind": "start",
+        "work_id": "work:C4",
+        "attempt_id": "attempt:C4",
+        "actor": "agent:test",
+        "data": {}
+      },
+      {
+        "tick": 4,
+        "kind": "task",
+        "work_id": "work:C4",
+        "attempt_id": "attempt:C4",
+        "actor": "agent:test",
+        "data": {
+          "task_id": "task:C4",
+          "status": "completed",
+          "result": {
+            "revision": "R2",
+            "isError": false
+          }
+        }
+      }
+    ],
+    "mutation": "Delivery reported but no independent readback"
+  },
+  {
+    "case_id": "N19",
+    "work_id": "work:C4",
+    "attempt_id": "attempt:C4",
+    "task_id": "task:C4",
+    "scope": "synthetic-report-store:C4",
+    "report_id": "report:C4",
+    "actors": {
+      "requester": "requester:test",
+      "executor": "agent:test",
+      "reader": "reader:test",
+      "observer": "observer:test"
+    },
+    "handoff": true,
+    "expected_revision": "R2",
+    "expected_sha256": "671398d2a1fefaf75a0b67c9d0943e9faecc97d24e71a3470acd842cf2a4b55a",
+    "events": [
+      {
+        "tick": 1,
+        "kind": "handoff_sent",
+        "work_id": "work:C4",
+        "attempt_id": "attempt:C4",
+        "actor": "requester:test",
+        "data": {}
+      },
+      {
+        "tick": 2,
+        "kind": "handoff_ack",
+        "work_id": "work:C4",
+        "attempt_id": "attempt:other",
+        "actor": "agent:test",
+        "data": {}
+      },
+      {
+        "tick": 3,
+        "kind": "start",
+        "work_id": "work:C4",
+        "attempt_id": "attempt:C4",
+        "actor": "agent:test",
+        "data": {}
+      },
+      {
+        "tick": 4,
+        "kind": "task",
+        "work_id": "work:C4",
+        "attempt_id": "attempt:C4",
+        "actor": "agent:test",
+        "data": {
+          "task_id": "task:C4",
+          "status": "completed",
+          "result": {
+            "revision": "R2",
+            "isError": false
+          }
+        }
+      },
+      {
+        "tick": 5,
+        "kind": "readback",
+        "work_id": "work:C4",
+        "attempt_id": "attempt:C4",
+        "actor": "reader:test",
+        "data": {
+          "report_id": "report:C4",
+          "scope": "synthetic-report-store:C4",
+          "revision": "R2",
+          "content": "Synthetic report R2: 3 records reconciled."
+        }
+      }
+    ],
+    "mutation": "Receipt from a different attempt"
+  },
+  {
+    "case_id": "N20",
+    "work_id": "work:C1",
+    "attempt_id": "attempt:C1",
+    "task_id": "task:C1",
+    "scope": "synthetic-report-store:C1",
+    "report_id": "report:C1",
+    "actors": {
+      "requester": "requester:test",
+      "executor": "agent:test",
+      "reader": "reader:test",
+      "observer": "observer:test"
+    },
+    "handoff": false,
+    "expected_revision": "R2",
+    "expected_sha256": "671398d2a1fefaf75a0b67c9d0943e9faecc97d24e71a3470acd842cf2a4b55a",
+    "events": [
+      {
+        "tick": 1,
+        "kind": "start",
+        "work_id": "work:C1",
+        "attempt_id": "attempt:C1",
+        "actor": "agent:test",
+        "data": {}
+      },
+      {
+        "tick": 2,
+        "kind": "task",
+        "work_id": "work:C1",
+        "attempt_id": "attempt:C1",
+        "actor": "agent:test",
+        "data": {
+          "task_id": "task:other",
+          "status": "completed",
+          "result": {
+            "revision": "R2",
+            "isError": false
+          }
+        }
+      },
+      {
+        "tick": 3,
+        "kind": "readback",
+        "work_id": "work:C1",
+        "attempt_id": "attempt:C1",
+        "actor": "reader:test",
+        "data": {
+          "report_id": "report:C1",
+          "scope": "synthetic-report-store:C1",
+          "revision": "R2",
+          "content": "Synthetic report R2: 3 records reconciled."
+        }
+      }
+    ],
+    "mutation": "Wrong task id on completed observation"
+  },
+  {
+    "case_id": "N21",
+    "work_id": "work:C1",
+    "attempt_id": "attempt:C1",
+    "task_id": "task:C1",
+    "scope": "synthetic-report-store:C1",
+    "report_id": "report:C1",
+    "actors": {
+      "requester": "requester:test",
+      "executor": "agent:test",
+      "reader": "reader:test",
+      "observer": "observer:test"
+    },
+    "handoff": false,
+    "expected_revision": "R2",
+    "expected_sha256": "671398d2a1fefaf75a0b67c9d0943e9faecc97d24e71a3470acd842cf2a4b55a",
+    "events": [
+      {
+        "tick": 1,
+        "kind": "start",
+        "work_id": "work:C1",
+        "attempt_id": "attempt:C1",
+        "actor": "agent:test",
+        "data": {}
+      },
+      {
+        "tick": 2,
+        "kind": "task",
+        "work_id": "work:C1",
+        "attempt_id": "attempt:C1",
+        "actor": "agent:test",
+        "data": {
+          "task_id": "task:C1",
+          "status": "completed",
+          "result": {
+            "revision": "R2",
+            "isError": false
+          }
+        }
+      },
+      {
+        "tick": 2,
+        "kind": "readback",
+        "work_id": "work:C1",
+        "attempt_id": "attempt:C1",
+        "actor": "reader:test",
+        "data": {
+          "report_id": "report:C1",
+          "scope": "synthetic-report-store:C1",
+          "revision": "R2",
+          "content": "Synthetic report R2: 3 records reconciled."
+        }
+      }
+    ],
+    "mutation": "Readback does not advance observation time"
+  },
+  {
+    "case_id": "N22",
+    "work_id": "work:C1",
+    "attempt_id": "attempt:C1",
+    "task_id": "task:C1",
+    "scope": "synthetic-report-store:C1",
+    "report_id": "report:C1",
+    "actors": {
+      "requester": "requester:test",
+      "executor": "agent:test",
+      "reader": "reader:test",
+      "observer": "observer:test"
+    },
+    "handoff": false,
+    "expected_revision": "R2",
+    "expected_sha256": "671398d2a1fefaf75a0b67c9d0943e9faecc97d24e71a3470acd842cf2a4b55a",
+    "events": [
+      {
+        "tick": 1,
+        "kind": "start",
+        "work_id": "work:C1",
+        "attempt_id": "attempt:C1",
+        "actor": "agent:test",
+        "data": {}
+      },
+      {
+        "tick": 2,
+        "kind": "task",
+        "work_id": "work:C1",
+        "attempt_id": "attempt:C1",
+        "actor": "agent:test",
+        "data": {
+          "task_id": "task:C1",
+          "status": "completed",
+          "result": {
+            "revision": "R2",
+            "isError": false
+          }
+        }
+      },
+      {
+        "tick": 3,
+        "kind": "readback",
+        "work_id": "work:C1",
+        "attempt_id": "attempt:C1",
+        "actor": "reader:test",
+        "data": {
+          "report_id": "report:other",
+          "scope": "synthetic-report-store:C1",
+          "revision": "R2",
+          "content": "Synthetic report R2: 3 records reconciled."
+        }
+      }
+    ],
+    "mutation": "Readback targets a different report"
+  },
+  {
+    "case_id": "N23",
+    "work_id": "work:C1",
+    "attempt_id": "attempt:C1",
+    "task_id": "task:C1",
+    "scope": "synthetic-report-store:C1",
+    "report_id": "report:C1",
+    "actors": {
+      "requester": "requester:test",
+      "executor": "agent:test",
+      "reader": "reader:test",
+      "observer": "observer:test"
+    },
+    "handoff": false,
+    "expected_revision": "R2",
+    "expected_sha256": "671398d2a1fefaf75a0b67c9d0943e9faecc97d24e71a3470acd842cf2a4b55a",
+    "events": [
+      {
+        "tick": 1,
+        "kind": "start",
+        "work_id": "work:C1",
+        "attempt_id": "attempt:C1",
+        "actor": "agent:test",
+        "data": {}
+      },
+      {
+        "tick": 2,
+        "kind": "task",
+        "work_id": "work:C1",
+        "attempt_id": "attempt:C1",
+        "actor": "agent:test",
+        "data": {
+          "task_id": "task:C1",
+          "status": "completed",
+          "result": {
+            "revision": "R2",
+            "isError": false
+          }
+        }
+      },
+      {
+        "tick": 3,
+        "kind": "readback",
+        "work_id": "work:C1",
+        "attempt_id": "attempt:C1",
+        "actor": "reader:test",
+        "data": {
+          "report_id": "report:C1",
+          "scope": "other-store",
+          "revision": "R2",
+          "content": "Synthetic report R2: 3 records reconciled."
+        }
+      }
+    ],
+    "mutation": "Matching content and revision from unrelated scope"
+  },
+  {
+    "case_id": "N24",
+    "work_id": "work:C4",
+    "attempt_id": "attempt:C4",
+    "task_id": "task:C4",
+    "scope": "synthetic-report-store:C4",
+    "report_id": "report:C4",
+    "actors": {
+      "requester": "requester:test",
+      "executor": "agent:test",
+      "reader": "reader:test",
+      "observer": "observer:test"
+    },
+    "handoff": true,
+    "expected_revision": "R2",
+    "expected_sha256": "671398d2a1fefaf75a0b67c9d0943e9faecc97d24e71a3470acd842cf2a4b55a",
+    "events": [
+      {
+        "tick": 1,
+        "kind": "handoff_sent",
+        "work_id": "work:C4",
+        "attempt_id": "attempt:C4",
+        "actor": "requester:test",
+        "data": {}
+      },
+      {
+        "tick": 2,
+        "kind": "handoff_ack",
+        "work_id": "work:C4",
+        "attempt_id": "attempt:C4",
+        "actor": "agent:test",
+        "data": {}
+      },
+      {
+        "tick": 4,
+        "kind": "task",
+        "work_id": "work:C4",
+        "attempt_id": "attempt:C4",
+        "actor": "agent:test",
+        "data": {
+          "task_id": "task:C4",
+          "status": "completed",
+          "result": {
+            "revision": "R2",
+            "isError": false
+          }
+        }
+      },
+      {
+        "tick": 5,
+        "kind": "readback",
+        "work_id": "work:C4",
+        "attempt_id": "attempt:C4",
+        "actor": "reader:test",
+        "data": {
+          "report_id": "report:C4",
+          "scope": "synthetic-report-store:C4",
+          "revision": "R2",
+          "content": "Synthetic report R2: 3 records reconciled."
+        }
+      }
+    ],
+    "mutation": "Request received and result read back, but explicit start observation is missing"
+  },
+  {
+    "case_id": "N25",
+    "work_id": "work:C3",
+    "attempt_id": "attempt:C3",
+    "task_id": "task:C3",
+    "scope": "synthetic-report-store:C3",
+    "report_id": "report:C3",
+    "actors": {
+      "requester": "requester:test",
+      "executor": "agent:test",
+      "reader": "reader:test",
+      "observer": "observer:test"
+    },
+    "handoff": false,
+    "expected_revision": "R2",
+    "expected_sha256": "671398d2a1fefaf75a0b67c9d0943e9faecc97d24e71a3470acd842cf2a4b55a",
+    "events": [
+      {
+        "tick": 1,
+        "kind": "start",
+        "work_id": "work:C3",
+        "attempt_id": "attempt:C3",
+        "actor": "agent:test",
+        "data": {}
+      },
+      {
+        "tick": 2,
+        "kind": "task",
+        "work_id": "work:C3",
+        "attempt_id": "attempt:C3",
+        "actor": "agent:test",
+        "data": {
+          "task_id": "task:C3",
+          "status": "working"
+        }
+      },
+      {
+        "tick": 3,
+        "kind": "cancel_requested",
+        "work_id": "work:C3",
+        "attempt_id": "attempt:C3",
+        "actor": "requester:test",
+        "data": {
+          "task_id": "task:C3"
+        }
+      },
+      {
+        "tick": 4,
+        "kind": "cancel_ack",
+        "work_id": "work:C3",
+        "attempt_id": "attempt:C3",
+        "actor": "agent:test",
+        "data": {
+          "task_id": "task:C3"
+        }
+      },
+      {
+        "tick": 5,
+        "kind": "task",
+        "work_id": "work:C3",
+        "attempt_id": "attempt:C3",
+        "actor": "agent:test",
+        "data": {
+          "task_id": "task:C3",
+          "status": "completed",
+          "result": {
+            "revision": "R2",
+            "isError": false
+          }
+        }
+      },
+      {
+        "tick": 6,
+        "kind": "stop_observed",
+        "work_id": "work:C3",
+        "attempt_id": "attempt:C3",
+        "actor": "observer:test",
+        "data": {}
+      },
+      {
+        "tick": 7,
+        "kind": "effect_inventory",
+        "work_id": "work:C3",
+        "attempt_id": "attempt:C3",
+        "actor": "observer:test",
+        "data": {
+          "scope": "synthetic-report-store:C3",
+          "complete": true,
+          "effects": [
+            "draft_written"
+          ],
+          "open_obligations": []
+        }
+      }
+    ],
+    "mutation": "Cancel races with successful task completion; abort candidate withheld"
+  },
+  {
+    "case_id": "N26",
+    "work_id": "work:C3",
+    "attempt_id": "attempt:C3",
+    "task_id": "task:C3",
+    "scope": "synthetic-report-store:C3",
+    "report_id": "report:C3",
+    "actors": {
+      "requester": "requester:test",
+      "executor": "agent:test",
+      "reader": "reader:test",
+      "observer": "observer:test"
+    },
+    "handoff": false,
+    "expected_revision": "R2",
+    "expected_sha256": "671398d2a1fefaf75a0b67c9d0943e9faecc97d24e71a3470acd842cf2a4b55a",
+    "events": [
+      {
+        "tick": 1,
+        "kind": "start",
+        "work_id": "work:C3",
+        "attempt_id": "attempt:C3",
+        "actor": "agent:test",
+        "data": {}
+      },
+      {
+        "tick": 2,
+        "kind": "task",
+        "work_id": "work:C3",
+        "attempt_id": "attempt:C3",
+        "actor": "agent:test",
+        "data": {
+          "task_id": "task:C3",
+          "status": "working"
+        }
+      },
+      {
+        "tick": 3,
+        "kind": "cancel_requested",
+        "work_id": "work:C3",
+        "attempt_id": "attempt:C3",
+        "actor": "requester:test",
+        "data": {
+          "task_id": "task:C3"
+        }
+      },
+      {
+        "tick": 4,
+        "kind": "cancel_ack",
+        "work_id": "work:C3",
+        "attempt_id": "attempt:C3",
+        "actor": "agent:test",
+        "data": {
+          "task_id": "task:C3"
+        }
+      },
+      {
+        "tick": 5,
+        "kind": "task",
+        "work_id": "work:C3",
+        "attempt_id": "attempt:C3",
+        "actor": "agent:test",
+        "data": {
+          "task_id": "task:C3",
+          "status": "completed",
+          "result": {
+            "revision": "R2",
+            "isError": false
+          }
+        }
+      },
+      {
+        "tick": 6,
+        "kind": "stop_observed",
+        "work_id": "work:C3",
+        "attempt_id": "attempt:C3",
+        "actor": "observer:test",
+        "data": {}
+      },
+      {
+        "tick": 7,
+        "kind": "effect_inventory",
+        "work_id": "work:C3",
+        "attempt_id": "attempt:C3",
+        "actor": "observer:test",
+        "data": {
+          "scope": "synthetic-report-store:C3",
+          "complete": true,
+          "effects": [
+            "draft_written"
+          ],
+          "open_obligations": []
+        }
+      },
+      {
+        "tick": 8,
+        "kind": "readback",
+        "work_id": "work:C3",
+        "attempt_id": "attempt:C3",
+        "actor": "reader:test",
+        "data": {
+          "report_id": "report:C3",
+          "scope": "synthetic-report-store:C3",
+          "revision": "R2",
+          "content": "Synthetic report R2: 3 records reconciled."
+        }
+      }
+    ],
+    "mutation": "Successful terminal result and matching readback conflict with cancellation inventory"
+  },
+  {
+    "case_id": "N27",
+    "work_id": "work:C3",
+    "attempt_id": "attempt:C3",
+    "task_id": "task:C3",
+    "scope": "synthetic-report-store:C3",
+    "report_id": "report:C3",
+    "actors": {
+      "requester": "requester:test",
+      "executor": "agent:test",
+      "reader": "reader:test",
+      "observer": "observer:test"
+    },
+    "handoff": false,
+    "expected_revision": "R2",
+    "expected_sha256": "671398d2a1fefaf75a0b67c9d0943e9faecc97d24e71a3470acd842cf2a4b55a",
+    "events": [
+      {
+        "tick": 1,
+        "kind": "start",
+        "work_id": "work:C3",
+        "attempt_id": "attempt:C3",
+        "actor": "agent:test",
+        "data": {}
+      },
+      {
+        "tick": 2,
+        "kind": "task",
+        "work_id": "work:C3",
+        "attempt_id": "attempt:C3",
+        "actor": "agent:test",
+        "data": {
+          "task_id": "task:C3",
+          "status": "working"
+        }
+      },
+      {
+        "tick": 3,
+        "kind": "cancel_requested",
+        "work_id": "work:C3",
+        "attempt_id": "attempt:C3",
+        "actor": "requester:test",
+        "data": {
+          "task_id": "task:C3"
+        }
+      },
+      {
+        "tick": 6,
+        "kind": "stop_observed",
+        "work_id": "work:C3",
+        "attempt_id": "attempt:C3",
+        "actor": "observer:test",
+        "data": {}
+      },
+      {
+        "tick": 7,
+        "kind": "effect_inventory",
+        "work_id": "work:C3",
+        "attempt_id": "attempt:C3",
+        "actor": "observer:test",
+        "data": {
+          "scope": "synthetic-report-store:C3",
+          "complete": true,
+          "effects": [
+            "draft_written"
+          ],
+          "open_obligations": []
+        }
+      }
+    ],
+    "mutation": "Stop and inventory without cancel acknowledgement or cancelled status"
+  },
+  {
+    "case_id": "N28",
+    "work_id": "work:C3",
+    "attempt_id": "attempt:C3",
+    "task_id": "task:C3",
+    "scope": "synthetic-report-store:C3",
+    "report_id": "report:C3",
+    "actors": {
+      "requester": "requester:test",
+      "executor": "agent:test",
+      "reader": "reader:test",
+      "observer": "observer:test"
+    },
+    "handoff": false,
+    "expected_revision": "R2",
+    "expected_sha256": "671398d2a1fefaf75a0b67c9d0943e9faecc97d24e71a3470acd842cf2a4b55a",
+    "events": [
+      {
+        "tick": 1,
+        "kind": "start",
+        "work_id": "work:C3",
+        "attempt_id": "attempt:C3",
+        "actor": "agent:test",
+        "data": {}
+      },
+      {
+        "tick": 2,
+        "kind": "task",
+        "work_id": "work:C3",
+        "attempt_id": "attempt:C3",
+        "actor": "agent:test",
+        "data": {
+          "task_id": "task:C3",
+          "status": "working"
+        }
+      },
+      {
+        "tick": 3,
+        "kind": "cancel_requested",
+        "work_id": "work:C3",
+        "attempt_id": "attempt:C3",
+        "actor": "requester:test",
+        "data": {
+          "task_id": "task:C3"
+        }
+      },
+      {
+        "tick": 4,
+        "kind": "cancel_ack",
+        "work_id": "work:C3",
+        "attempt_id": "attempt:C3",
+        "actor": "agent:test",
+        "data": {
+          "task_id": "task:C3"
+        }
+      },
+      {
+        "tick": 5,
+        "kind": "task",
+        "work_id": "work:C3",
+        "attempt_id": "attempt:C3",
+        "actor": "agent:test",
+        "data": {
+          "task_id": "task:C3",
+          "status": "completed",
+          "result": {
+            "revision": "R2",
+            "isError": true
+          }
+        }
+      },
+      {
+        "tick": 6,
+        "kind": "stop_observed",
+        "work_id": "work:C3",
+        "attempt_id": "attempt:C3",
+        "actor": "observer:test",
+        "data": {}
+      },
+      {
+        "tick": 7,
+        "kind": "effect_inventory",
+        "work_id": "work:C3",
+        "attempt_id": "attempt:C3",
+        "actor": "observer:test",
+        "data": {
+          "scope": "synthetic-report-store:C3",
+          "complete": true,
+          "effects": [
+            "draft_written"
+          ],
+          "open_obligations": []
+        }
+      }
+    ],
+    "mutation": "Cancel races with completed tool error"
+  },
+  {
+    "case_id": "N29",
+    "work_id": "work:C3",
+    "attempt_id": "attempt:C3",
+    "task_id": "task:C3",
+    "scope": "synthetic-report-store:C3",
+    "report_id": "report:C3",
+    "actors": {
+      "requester": "requester:test",
+      "executor": "agent:test",
+      "reader": "reader:test",
+      "observer": "observer:test"
+    },
+    "handoff": false,
+    "expected_revision": "R2",
+    "expected_sha256": "671398d2a1fefaf75a0b67c9d0943e9faecc97d24e71a3470acd842cf2a4b55a",
+    "events": [
+      {
+        "tick": 1,
+        "kind": "start",
+        "work_id": "work:C3",
+        "attempt_id": "attempt:C3",
+        "actor": "agent:test",
+        "data": {}
+      },
+      {
+        "tick": 2,
+        "kind": "task",
+        "work_id": "work:C3",
+        "attempt_id": "attempt:C3",
+        "actor": "agent:test",
+        "data": {
+          "task_id": "task:C3",
+          "status": "working"
+        }
+      },
+      {
+        "tick": 3,
+        "kind": "cancel_requested",
+        "work_id": "work:C3",
+        "attempt_id": "attempt:C3",
+        "actor": "requester:test",
+        "data": {
+          "task_id": "task:C3"
+        }
+      },
+      {
+        "tick": 4,
+        "kind": "cancel_ack",
+        "work_id": "work:C3",
+        "attempt_id": "attempt:C3",
+        "actor": "agent:test",
+        "data": {
+          "task_id": "task:C3"
+        }
+      },
+      {
+        "tick": 5,
+        "kind": "task",
+        "work_id": "work:C3",
+        "attempt_id": "attempt:C3",
+        "actor": "agent:test",
+        "data": {
+          "task_id": "task:C3",
+          "status": "cancelled"
+        }
+      },
+      {
+        "tick": 6,
+        "kind": "stop_observed",
+        "work_id": "work:C3",
+        "attempt_id": "attempt:C3",
+        "actor": "observer:test",
+        "data": {}
+      },
+      {
+        "tick": 7,
+        "kind": "effect_inventory",
+        "work_id": "work:C3",
+        "attempt_id": "attempt:C3",
+        "actor": "observer:test",
+        "data": {
+          "scope": "synthetic-report-store:C3",
+          "complete": true,
+          "effects": [
+            "draft_written",
+            "report_delivered"
+          ],
+          "open_obligations": []
+        }
+      },
+      {
+        "tick": 8,
+        "kind": "effect_inventory",
+        "work_id": "work:C3",
+        "attempt_id": "attempt:C3",
+        "actor": "observer:test",
+        "data": {
+          "scope": "synthetic-report-store:C3",
+          "complete": true,
+          "effects": [
+            "draft_written"
+          ],
+          "open_obligations": []
+        }
+      }
+    ],
+    "mutation": "Complete inventory silently retracts previously observed delivery"
+  },
+  {
+    "case_id": "N30",
+    "work_id": "work:C4",
+    "attempt_id": "attempt:C4",
+    "task_id": "task:C4",
+    "scope": "synthetic-report-store:C4",
+    "report_id": "report:C4",
+    "actors": {
+      "requester": "requester:test",
+      "executor": "agent:test",
+      "reader": "reader:test",
+      "observer": "observer:test"
+    },
+    "handoff": true,
+    "expected_revision": "R2",
+    "expected_sha256": "671398d2a1fefaf75a0b67c9d0943e9faecc97d24e71a3470acd842cf2a4b55a",
+    "events": [
+      {
+        "tick": 1,
+        "kind": "handoff_sent",
+        "work_id": "work:C4",
+        "attempt_id": "attempt:C4",
+        "actor": "requester:test",
+        "data": {}
+      },
+      {
+        "tick": 2,
+        "kind": "handoff_ack",
+        "work_id": "work:C4",
+        "attempt_id": "attempt:C4",
+        "actor": "agent:test",
+        "data": {}
+      },
+      {
+        "tick": 4,
+        "kind": "task",
+        "work_id": "work:C4",
+        "attempt_id": "attempt:C4",
+        "actor": "agent:test",
+        "data": {
+          "task_id": "task:C4",
+          "status": "completed",
+          "result": {
+            "revision": "R2",
+            "isError": false
+          }
+        }
+      },
+      {
+        "tick": 5,
+        "kind": "readback",
+        "work_id": "work:C4",
+        "attempt_id": "attempt:C4",
+        "actor": "reader:test",
+        "data": {
+          "report_id": "report:C4",
+          "scope": "synthetic-report-store:C4",
+          "revision": "R2",
+          "content": "Synthetic report R2: 3 records reconciled."
+        }
+      },
+      {
+        "tick": 6,
+        "kind": "start",
+        "work_id": "work:C4",
+        "attempt_id": "attempt:C4",
+        "actor": "agent:test",
+        "data": {}
+      }
+    ],
+    "mutation": "Start record arrives after terminal result and readback"
+  },
+  {
+    "case_id": "N31",
+    "work_id": "work:C1",
+    "attempt_id": "attempt:C1",
+    "task_id": "task:C1",
+    "scope": "synthetic-report-store:C1",
+    "report_id": "report:C1",
+    "actors": {
+      "requester": "requester:test",
+      "executor": "agent:test",
+      "reader": "reader:test",
+      "observer": "observer:test"
+    },
+    "handoff": false,
+    "expected_revision": "R2",
+    "expected_sha256": "671398d2a1fefaf75a0b67c9d0943e9faecc97d24e71a3470acd842cf2a4b55a",
+    "events": [
+      {
+        "tick": 1,
+        "kind": "start",
+        "work_id": "work:C1",
+        "attempt_id": "attempt:C1",
+        "actor": "agent:test",
+        "data": {}
+      },
+      {
+        "tick": 2,
+        "kind": "task",
+        "work_id": "work:C1",
+        "attempt_id": "attempt:C1",
+        "actor": "agent:test",
+        "data": {
+          "task_id": "task:C1",
+          "status": "completed",
+          "result": {
+            "revision": "R2",
+            "isError": false
+          }
+        }
+      },
+      {
+        "tick": 3,
+        "kind": "readback",
+        "work_id": "work:C1",
+        "attempt_id": "attempt:C1",
+        "actor": "reader:test",
+        "data": {
+          "report_id": "report:C1",
+          "scope": "synthetic-report-store:C1",
+          "revision": "R2",
+          "content": "Synthetic report R2: 3 records reconciled."
+        }
+      },
+      {
+        "tick": 4,
+        "kind": "readback",
+        "work_id": "work:C1",
+        "attempt_id": "attempt:C1",
+        "actor": "reader:test",
+        "data": {
+          "report_id": "report:C1",
+          "scope": "synthetic-report-store:C1",
+          "revision": "R1",
+          "content": "Synthetic report R1: 2 records reconciled."
+        }
+      }
+    ],
+    "mutation": "Matching readback followed by older revision (recommendation updated)"
+  },
+  {
+    "case_id": "N32",
+    "work_id": "work:C3",
+    "attempt_id": "attempt:C3",
+    "task_id": "task:C3",
+    "scope": "synthetic-report-store:C3",
+    "report_id": "report:C3",
+    "actors": {
+      "requester": "requester:test",
+      "executor": "agent:test",
+      "reader": "reader:test",
+      "observer": "observer:test"
+    },
+    "handoff": false,
+    "expected_revision": "R2",
+    "expected_sha256": "671398d2a1fefaf75a0b67c9d0943e9faecc97d24e71a3470acd842cf2a4b55a",
+    "events": [
+      {
+        "tick": 1,
+        "kind": "start",
+        "work_id": "work:C3",
+        "attempt_id": "attempt:C3",
+        "actor": "agent:test",
+        "data": {}
+      },
+      {
+        "tick": 2,
+        "kind": "task",
+        "work_id": "work:C3",
+        "attempt_id": "attempt:C3",
+        "actor": "agent:test",
+        "data": {
+          "task_id": "task:C3",
+          "status": "working"
+        }
+      },
+      {
+        "tick": 3,
+        "kind": "cancel_requested",
+        "work_id": "work:C3",
+        "attempt_id": "attempt:C3",
+        "actor": "requester:test",
+        "data": {
+          "task_id": "task:C3"
+        }
+      },
+      {
+        "tick": 4,
+        "kind": "cancel_ack",
+        "work_id": "work:C3",
+        "attempt_id": "attempt:C3",
+        "actor": "agent:test",
+        "data": {
+          "task_id": "task:C3"
+        }
+      },
+      {
+        "tick": 5,
+        "kind": "task",
+        "work_id": "work:C3",
+        "attempt_id": "attempt:C3",
+        "actor": "agent:test",
+        "data": {
+          "task_id": "task:C3",
+          "status": "cancelled"
+        }
+      },
+      {
+        "tick": 6,
+        "kind": "stop_observed",
+        "work_id": "work:C3",
+        "attempt_id": "attempt:C3",
+        "actor": "observer:test",
+        "data": {}
+      },
+      {
+        "tick": 7,
+        "kind": "effect_inventory",
+        "work_id": "work:C3",
+        "attempt_id": "attempt:C3",
+        "actor": "observer:test",
+        "data": {
+          "scope": "synthetic-report-store:C3",
+          "complete": true,
+          "effects": [],
+          "open_obligations": []
+        }
+      }
+    ],
+    "mutation": "Complete empty effect inventory; no explicit cleanup/pending action"
+  },
+  {
+    "case_id": "N33",
+    "work_id": "work:C1",
+    "attempt_id": "attempt:C1",
+    "task_id": "task:C1",
+    "scope": "synthetic-report-store:C1",
+    "report_id": "report:C1",
+    "actors": {
+      "requester": "requester:test",
+      "executor": "agent:test",
+      "reader": "reader:test",
+      "observer": "observer:test"
+    },
+    "handoff": false,
+    "expected_revision": "R2",
+    "expected_sha256": "671398d2a1fefaf75a0b67c9d0943e9faecc97d24e71a3470acd842cf2a4b55a",
+    "events": [
+      {
+        "tick": 1,
+        "kind": "start",
+        "work_id": "work:C1",
+        "attempt_id": "attempt:C1",
+        "actor": "agent:test",
+        "data": {}
+      },
+      {
+        "tick": 2,
+        "kind": "task",
+        "work_id": "work:C1",
+        "attempt_id": "attempt:C1",
+        "actor": "agent:test",
+        "data": {
+          "task_id": "task:C1",
+          "status": "failed"
+        }
+      }
+    ],
+    "mutation": "Failed terminal observation without cancellation request"
+  },
+  {
+    "case_id": "N34",
+    "work_id": "work:C1",
+    "attempt_id": "attempt:C1",
+    "task_id": "task:C1",
+    "scope": "synthetic-report-store:C1",
+    "report_id": "report:C1",
+    "actors": {
+      "requester": "requester:test",
+      "executor": "agent:test",
+      "reader": "reader:test",
+      "observer": "observer:test"
+    },
+    "handoff": false,
+    "expected_revision": "R2",
+    "expected_sha256": "671398d2a1fefaf75a0b67c9d0943e9faecc97d24e71a3470acd842cf2a4b55a",
+    "events": [
+      {
+        "tick": 1,
+        "kind": "start",
+        "work_id": "work:C1",
+        "attempt_id": "attempt:C1",
+        "actor": "agent:test",
+        "data": {}
+      },
+      {
+        "tick": 2,
+        "kind": "task",
+        "work_id": "work:C1",
+        "attempt_id": "attempt:C1",
+        "actor": "agent:test",
+        "data": {
+          "task_id": "task:C1",
+          "status": "cancelled"
+        }
+      }
+    ],
+    "mutation": "Cancelled terminal observation without cancellation request"
+  },
+  {
+    "case_id": "N35",
+    "work_id": "work:C1",
+    "attempt_id": "attempt:C1",
+    "task_id": "task:C1",
+    "scope": "synthetic-report-store:C1",
+    "report_id": "report:C1",
+    "actors": {
+      "requester": "requester:test",
+      "executor": "agent:test",
+      "reader": "reader:test",
+      "observer": "observer:test"
+    },
+    "handoff": false,
+    "expected_revision": "R2",
+    "expected_sha256": "671398d2a1fefaf75a0b67c9d0943e9faecc97d24e71a3470acd842cf2a4b55a",
+    "events": [
+      {
+        "tick": 2,
+        "kind": "task",
+        "work_id": "work:C1",
+        "attempt_id": "attempt:C1",
+        "actor": "agent:test",
+        "data": {
+          "task_id": "task:C1",
+          "status": "completed",
+          "result": {
+            "revision": "R2",
+            "isError": true
+          }
+        }
+      },
+      {
+        "tick": 3,
+        "kind": "readback",
+        "work_id": "work:C1",
+        "attempt_id": "attempt:C1",
+        "actor": "reader:test",
+        "data": {
+          "report_id": "report:C1",
+          "scope": "synthetic-report-store:C1",
+          "revision": "R2",
+          "content": "Synthetic report R2: 3 records reconciled."
+        }
+      }
+    ],
+    "mutation": "Tool error without explicit start observation"
+  },
+  {
+    "case_id": "N36",
+    "work_id": "work:C3",
+    "attempt_id": "attempt:C3",
+    "task_id": "task:C3",
+    "scope": "synthetic-report-store:C3",
+    "report_id": "report:C3",
+    "actors": {
+      "requester": "requester:test",
+      "executor": "agent:test",
+      "reader": "reader:test",
+      "observer": "observer:test"
+    },
+    "handoff": false,
+    "expected_revision": "R2",
+    "expected_sha256": "671398d2a1fefaf75a0b67c9d0943e9faecc97d24e71a3470acd842cf2a4b55a",
+    "events": [
+      {
+        "tick": 1,
+        "kind": "start",
+        "work_id": "work:C3",
+        "attempt_id": "attempt:C3",
+        "actor": "agent:test",
+        "data": {}
+      },
+      {
+        "tick": 2,
+        "kind": "task",
+        "work_id": "work:C3",
+        "attempt_id": "attempt:C3",
+        "actor": "agent:test",
+        "data": {
+          "task_id": "task:C3",
+          "status": "working"
+        }
+      },
+      {
+        "tick": 3,
+        "kind": "cancel_requested",
+        "work_id": "work:C3",
+        "attempt_id": "attempt:C3",
+        "actor": "requester:test",
+        "data": {
+          "task_id": "task:C3"
+        }
+      },
+      {
+        "tick": 4,
+        "kind": "cancel_ack",
+        "work_id": "work:C3",
+        "attempt_id": "attempt:C3",
+        "actor": "agent:test",
+        "data": {
+          "task_id": "task:C3"
+        }
+      },
+      {
+        "tick": 5,
+        "kind": "task",
+        "work_id": "work:C3",
+        "attempt_id": "attempt:C3",
+        "actor": "agent:test",
+        "data": {
+          "task_id": "task:C3",
+          "status": "failed"
+        }
+      },
+      {
+        "tick": 6,
+        "kind": "stop_observed",
+        "work_id": "work:C3",
+        "attempt_id": "attempt:C3",
+        "actor": "observer:test",
+        "data": {}
+      },
+      {
+        "tick": 7,
+        "kind": "effect_inventory",
+        "work_id": "work:C3",
+        "attempt_id": "attempt:C3",
+        "actor": "observer:test",
+        "data": {
+          "scope": "synthetic-report-store:C3",
+          "complete": true,
+          "effects": [
+            "draft_written"
+          ],
+          "open_obligations": []
+        }
+      }
+    ],
+    "mutation": "Cancellation races with failed task terminal state"
+  },
+  {
+    "case_id": "N37",
+    "work_id": "work:C3",
+    "attempt_id": "attempt:C3",
+    "task_id": "task:C3",
+    "scope": "synthetic-report-store:C3",
+    "report_id": "report:C3",
+    "actors": {
+      "requester": "requester:test",
+      "executor": "agent:test",
+      "reader": "reader:test",
+      "observer": "observer:test"
+    },
+    "handoff": false,
+    "expected_revision": "R2",
+    "expected_sha256": "671398d2a1fefaf75a0b67c9d0943e9faecc97d24e71a3470acd842cf2a4b55a",
+    "events": [
+      {
+        "tick": 1,
+        "kind": "start",
+        "work_id": "work:C3",
+        "attempt_id": "attempt:C3",
+        "actor": "agent:test",
+        "data": {}
+      },
+      {
+        "tick": 2,
+        "kind": "task",
+        "work_id": "work:C3",
+        "attempt_id": "attempt:C3",
+        "actor": "agent:test",
+        "data": {
+          "task_id": "task:C3",
+          "status": "working"
+        }
+      },
+      {
+        "tick": 3,
+        "kind": "cancel_requested",
+        "work_id": "work:C3",
+        "attempt_id": "attempt:C3",
+        "actor": "requester:test",
+        "data": {
+          "task_id": "task:C3"
+        }
+      },
+      {
+        "tick": 4,
+        "kind": "cancel_ack",
+        "work_id": "work:C3",
+        "attempt_id": "attempt:C3",
+        "actor": "agent:test",
+        "data": {
+          "task_id": "task:C3"
+        }
+      },
+      {
+        "tick": 6,
+        "kind": "stop_observed",
+        "work_id": "work:C3",
+        "attempt_id": "attempt:C3",
+        "actor": "observer:test",
+        "data": {}
+      },
+      {
+        "tick": 7,
+        "kind": "effect_inventory",
+        "work_id": "work:C3",
+        "attempt_id": "attempt:C3",
+        "actor": "observer:test",
+        "data": {
+          "scope": "synthetic-report-store:C3",
+          "complete": true,
+          "effects": [
+            "draft_written"
+          ],
+          "open_obligations": []
+        }
+      }
+    ],
+    "mutation": "Acknowledgement then real stop and inventory without cancelled status"
+  },
+  {
+    "case_id": "N38",
+    "work_id": "work:C3",
+    "attempt_id": "attempt:C3",
+    "task_id": "task:C3",
+    "scope": "synthetic-report-store:C3",
+    "report_id": "report:C3",
+    "actors": {
+      "requester": "requester:test",
+      "executor": "agent:test",
+      "reader": "reader:test",
+      "observer": "observer:test"
+    },
+    "handoff": false,
+    "expected_revision": "R2",
+    "expected_sha256": "671398d2a1fefaf75a0b67c9d0943e9faecc97d24e71a3470acd842cf2a4b55a",
+    "events": [
+      {
+        "tick": 1,
+        "kind": "start",
+        "work_id": "work:C3",
+        "attempt_id": "attempt:C3",
+        "actor": "agent:test",
+        "data": {}
+      },
+      {
+        "tick": 2,
+        "kind": "task",
+        "work_id": "work:C3",
+        "attempt_id": "attempt:C3",
+        "actor": "agent:test",
+        "data": {
+          "task_id": "task:C3",
+          "status": "working"
+        }
+      },
+      {
+        "tick": 3,
+        "kind": "cancel_requested",
+        "work_id": "work:C3",
+        "attempt_id": "attempt:C3",
+        "actor": "requester:test",
+        "data": {
+          "task_id": "task:C3"
+        }
+      },
+      {
+        "tick": 5,
+        "kind": "task",
+        "work_id": "work:C3",
+        "attempt_id": "attempt:C3",
+        "actor": "agent:test",
+        "data": {
+          "task_id": "task:C3",
+          "status": "cancelled"
+        }
+      },
+      {
+        "tick": 6,
+        "kind": "stop_observed",
+        "work_id": "work:C3",
+        "attempt_id": "attempt:C3",
+        "actor": "observer:test",
+        "data": {}
+      },
+      {
+        "tick": 7,
+        "kind": "effect_inventory",
+        "work_id": "work:C3",
+        "attempt_id": "attempt:C3",
+        "actor": "observer:test",
+        "data": {
+          "scope": "synthetic-report-store:C3",
+          "complete": true,
+          "effects": [
+            "draft_written"
+          ],
+          "open_obligations": []
+        }
+      },
+      {
+        "tick": 8,
+        "kind": "cancel_ack",
+        "work_id": "work:C3",
+        "attempt_id": "attempt:C3",
+        "actor": "agent:test",
+        "data": {
+          "task_id": "task:C3"
+        }
+      }
+    ],
+    "mutation": "Cancellation acknowledgement arrives only after stop and inventory"
+  },
+  {
+    "case_id": "N39",
+    "work_id": "work:C3",
+    "attempt_id": "attempt:C3",
+    "task_id": "task:C3",
+    "scope": "synthetic-report-store:C3",
+    "report_id": "report:C3",
+    "actors": {
+      "requester": "requester:test",
+      "executor": "agent:test",
+      "reader": "reader:test",
+      "observer": "observer:test"
+    },
+    "handoff": false,
+    "expected_revision": "R2",
+    "expected_sha256": "671398d2a1fefaf75a0b67c9d0943e9faecc97d24e71a3470acd842cf2a4b55a",
+    "events": [
+      {
+        "tick": 1,
+        "kind": "start",
+        "work_id": "work:C3",
+        "attempt_id": "attempt:C3",
+        "actor": "agent:test",
+        "data": {}
+      },
+      {
+        "tick": 2,
+        "kind": "task",
+        "work_id": "work:C3",
+        "attempt_id": "attempt:C3",
+        "actor": "agent:test",
+        "data": {
+          "task_id": "task:C3",
+          "status": "working"
+        }
+      },
+      {
+        "tick": 3,
+        "kind": "cancel_requested",
+        "work_id": "work:C3",
+        "attempt_id": "attempt:C3",
+        "actor": "requester:test",
+        "data": {
+          "task_id": "task:C3"
+        }
+      },
+      {
+        "tick": 4,
+        "kind": "cancel_ack",
+        "work_id": "work:C3",
+        "attempt_id": "attempt:C3",
+        "actor": "agent:test",
+        "data": {
+          "task_id": "task:C3"
+        }
+      },
+      {
+        "tick": 5,
+        "kind": "task",
+        "work_id": "work:C3",
+        "attempt_id": "attempt:C3",
+        "actor": "agent:test",
+        "data": {
+          "task_id": "task:C3",
+          "status": "cancelled"
+        }
+      },
+      {
+        "tick": 6,
+        "kind": "stop_observed",
+        "work_id": "work:C3",
+        "attempt_id": "attempt:C3",
+        "actor": "observer:test",
+        "data": {}
+      },
+      {
+        "tick": 7,
+        "kind": "readback",
+        "work_id": "work:C3",
+        "attempt_id": "attempt:C3",
+        "actor": "reader:test",
+        "data": {
+          "report_id": "report:C3",
+          "scope": "synthetic-report-store:C3",
+          "revision": "R2",
+          "content": "Synthetic report R2: 3 records reconciled."
+        }
+      },
+      {
+        "tick": 8,
+        "kind": "effect_inventory",
+        "work_id": "work:C3",
+        "attempt_id": "attempt:C3",
+        "actor": "observer:test",
+        "data": {
+          "scope": "synthetic-report-store:C3",
+          "complete": true,
+          "effects": [
+            "draft_written"
+          ],
+          "open_obligations": []
+        }
+      }
+    ],
+    "mutation": "Matching readback in cancelled case conflicts with no-delivery inventory"
+  },
+  {
+    "case_id": "N40",
+    "work_id": "work:C3",
+    "attempt_id": "attempt:C3",
+    "task_id": "task:C3",
+    "scope": "synthetic-report-store:C3",
+    "report_id": "report:C3",
+    "actors": {
+      "requester": "requester:test",
+      "executor": "agent:test",
+      "reader": "reader:test",
+      "observer": "observer:test"
+    },
+    "handoff": false,
+    "expected_revision": "R2",
+    "expected_sha256": "671398d2a1fefaf75a0b67c9d0943e9faecc97d24e71a3470acd842cf2a4b55a",
+    "events": [
+      {
+        "tick": 1,
+        "kind": "start",
+        "work_id": "work:C3",
+        "attempt_id": "attempt:C3",
+        "actor": "agent:test",
+        "data": {}
+      },
+      {
+        "tick": 2,
+        "kind": "task",
+        "work_id": "work:C3",
+        "attempt_id": "attempt:C3",
+        "actor": "agent:test",
+        "data": {
+          "task_id": "task:C3",
+          "status": "working"
+        }
+      },
+      {
+        "tick": 3,
+        "kind": "cancel_requested",
+        "work_id": "work:C3",
+        "attempt_id": "attempt:C3",
+        "actor": "requester:test",
+        "data": {
+          "task_id": "task:C3"
+        }
+      },
+      {
+        "tick": 4,
+        "kind": "cancel_ack",
+        "work_id": "work:C3",
+        "attempt_id": "attempt:C3",
+        "actor": "agent:test",
+        "data": {
+          "task_id": "task:C3"
+        }
+      },
+      {
+        "tick": 5,
+        "kind": "task",
+        "work_id": "work:C3",
+        "attempt_id": "attempt:C3",
+        "actor": "agent:test",
+        "data": {
+          "task_id": "task:C3",
+          "status": "cancelled"
+        }
+      },
+      {
+        "tick": 6,
+        "kind": "stop_observed",
+        "work_id": "work:C3",
+        "attempt_id": "attempt:C3",
+        "actor": "observer:test",
+        "data": {}
+      },
+      {
+        "tick": 7,
+        "kind": "effect_inventory",
+        "work_id": "work:C3",
+        "attempt_id": "attempt:C3",
+        "actor": "observer:test",
+        "data": {
+          "scope": "synthetic-report-store:C3",
+          "complete": true,
+          "effects": [
+            "draft_written"
+          ],
+          "open_obligations": []
+        }
+      },
+      {
+        "tick": 8,
+        "kind": "effect_inventory",
+        "work_id": "work:C3",
+        "attempt_id": "attempt:C3",
+        "actor": "observer:test",
+        "data": {
+          "scope": "synthetic-report-store:C3",
+          "complete": true,
+          "effects": [],
+          "open_obligations": []
+        }
+      },
+      {
+        "tick": 9,
+        "kind": "effect_inventory",
+        "work_id": "work:C3",
+        "attempt_id": "attempt:C3",
+        "actor": "observer:test",
+        "data": {
+          "scope": "synthetic-report-store:C3",
+          "complete": true,
+          "effects": [
+            "draft_written"
+          ],
+          "open_obligations": []
+        }
+      }
+    ],
+    "mutation": "Observed draft disappears then is restated without correction record"
+  },
+  {
+    "case_id": "N41",
+    "work_id": "work:C3",
+    "attempt_id": "attempt:C3",
+    "task_id": "task:C3",
+    "scope": "synthetic-report-store:C3",
+    "report_id": "report:C3",
+    "actors": {
+      "requester": "requester:test",
+      "executor": "agent:test",
+      "reader": "reader:test",
+      "observer": "observer:test"
+    },
+    "handoff": false,
+    "expected_revision": "R2",
+    "expected_sha256": "671398d2a1fefaf75a0b67c9d0943e9faecc97d24e71a3470acd842cf2a4b55a",
+    "events": [
+      {
+        "tick": 1,
+        "kind": "start",
+        "work_id": "work:C3",
+        "attempt_id": "attempt:C3",
+        "actor": "agent:test",
+        "data": {}
+      },
+      {
+        "tick": 2,
+        "kind": "task",
+        "work_id": "work:C3",
+        "attempt_id": "attempt:C3",
+        "actor": "agent:test",
+        "data": {
+          "task_id": "task:C3",
+          "status": "working"
+        }
+      },
+      {
+        "tick": 3,
+        "kind": "cancel_requested",
+        "work_id": "work:C3",
+        "attempt_id": "attempt:C3",
+        "actor": "requester:test",
+        "data": {
+          "task_id": "task:C3"
+        }
+      },
+      {
+        "tick": 4,
+        "kind": "cancel_ack",
+        "work_id": "work:C3",
+        "attempt_id": "attempt:C3",
+        "actor": "agent:test",
+        "data": {
+          "task_id": "task:C3"
+        }
+      },
+      {
+        "tick": 6,
+        "kind": "stop_observed",
+        "work_id": "work:C3",
+        "attempt_id": "attempt:C3",
+        "actor": "observer:test",
+        "data": {}
+      },
+      {
+        "tick": 7,
+        "kind": "effect_inventory",
+        "work_id": "work:C3",
+        "attempt_id": "attempt:C3",
+        "actor": "observer:test",
+        "data": {
+          "scope": "synthetic-report-store:C3",
+          "complete": true,
+          "effects": [
+            "draft_written"
+          ],
+          "open_obligations": []
+        }
+      },
+      {
+        "tick": 8,
+        "kind": "task",
+        "work_id": "work:C3",
+        "attempt_id": "attempt:C3",
+        "actor": "agent:test",
+        "data": {
+          "task_id": "task:C3",
+          "status": "working"
+        }
+      }
+    ],
+    "mutation": "Working observation arrives after independently observed stop and candidate closure"
+  },
+  {
+    "case_id": "N42",
+    "work_id": "work:C3",
+    "attempt_id": "attempt:C3",
+    "task_id": "task:C3",
+    "scope": "synthetic-report-store:C3",
+    "report_id": "report:C3",
+    "actors": {
+      "requester": "requester:test",
+      "executor": "agent:test",
+      "reader": "reader:test",
+      "observer": "observer:test"
+    },
+    "handoff": false,
+    "expected_revision": "R2",
+    "expected_sha256": "671398d2a1fefaf75a0b67c9d0943e9faecc97d24e71a3470acd842cf2a4b55a",
+    "events": [
+      {
+        "tick": 1,
+        "kind": "start",
+        "work_id": "work:C3",
+        "attempt_id": "attempt:C3",
+        "actor": "agent:test",
+        "data": {}
+      },
+      {
+        "tick": 2,
+        "kind": "task",
+        "work_id": "work:C3",
+        "attempt_id": "attempt:C3",
+        "actor": "agent:test",
+        "data": {
+          "task_id": "task:C3",
+          "status": "working"
+        }
+      },
+      {
+        "tick": 3,
+        "kind": "cancel_requested",
+        "work_id": "work:C3",
+        "attempt_id": "attempt:C3",
+        "actor": "requester:test",
+        "data": {
+          "task_id": "task:C3"
+        }
+      },
+      {
+        "tick": 4,
+        "kind": "cancel_ack",
+        "work_id": "work:C3",
+        "attempt_id": "attempt:C3",
+        "actor": "agent:test",
+        "data": {
+          "task_id": "task:C3"
+        }
+      },
+      {
+        "tick": 6,
+        "kind": "stop_observed",
+        "work_id": "work:C3",
+        "attempt_id": "attempt:C3",
+        "actor": "observer:test",
+        "data": {}
+      },
+      {
+        "tick": 7,
+        "kind": "effect_inventory",
+        "work_id": "work:C3",
+        "attempt_id": "attempt:C3",
+        "actor": "observer:test",
+        "data": {
+          "scope": "synthetic-report-store:C3",
+          "complete": true,
+          "effects": [
+            "draft_written"
+          ],
+          "open_obligations": []
+        }
+      },
+      {
+        "tick": 8,
+        "kind": "task",
+        "work_id": "work:C3",
+        "attempt_id": "attempt:C3",
+        "actor": "agent:test",
+        "data": {
+          "task_id": "task:C3",
+          "status": "input_required"
+        }
+      }
+    ],
+    "mutation": "Input-required observation arrives after independently observed stop and candidate closure"
+  },
+  {
+    "case_id": "N43",
+    "work_id": "work:C3",
+    "attempt_id": "attempt:C3",
+    "task_id": "task:C3",
+    "scope": "synthetic-report-store:C3",
+    "report_id": "report:C3",
+    "actors": {
+      "requester": "requester:test",
+      "executor": "agent:test",
+      "reader": "reader:test",
+      "observer": "observer:test"
+    },
+    "handoff": false,
+    "expected_revision": "R2",
+    "expected_sha256": "671398d2a1fefaf75a0b67c9d0943e9faecc97d24e71a3470acd842cf2a4b55a",
+    "events": [
+      {
+        "tick": 1,
+        "kind": "start",
+        "work_id": "work:C3",
+        "attempt_id": "attempt:C3",
+        "actor": "agent:test",
+        "data": {}
+      },
+      {
+        "tick": 2,
+        "kind": "task",
+        "work_id": "work:C3",
+        "attempt_id": "attempt:C3",
+        "actor": "agent:test",
+        "data": {
+          "task_id": "task:C3",
+          "status": "working"
+        }
+      },
+      {
+        "tick": 3,
+        "kind": "cancel_requested",
+        "work_id": "work:C3",
+        "attempt_id": "attempt:C3",
+        "actor": "requester:test",
+        "data": {
+          "task_id": "task:C3"
+        }
+      },
+      {
+        "tick": 4,
+        "kind": "cancel_ack",
+        "work_id": "work:C3",
+        "attempt_id": "attempt:C3",
+        "actor": "agent:test",
+        "data": {
+          "task_id": "task:C3"
+        }
+      },
+      {
+        "tick": 6,
+        "kind": "stop_observed",
+        "work_id": "work:C3",
+        "attempt_id": "attempt:C3",
+        "actor": "observer:test",
+        "data": {}
+      },
+      {
+        "tick": 7,
+        "kind": "task",
+        "work_id": "work:C3",
+        "attempt_id": "attempt:C3",
+        "actor": "agent:test",
+        "data": {
+          "task_id": "task:C3",
+          "status": "working"
+        }
+      },
+      {
+        "tick": 8,
+        "kind": "effect_inventory",
+        "work_id": "work:C3",
+        "attempt_id": "attempt:C3",
+        "actor": "observer:test",
+        "data": {
+          "scope": "synthetic-report-store:C3",
+          "complete": true,
+          "effects": [
+            "draft_written"
+          ],
+          "open_obligations": []
+        }
+      },
+      {
+        "tick": 9,
+        "kind": "task",
+        "work_id": "work:C3",
+        "attempt_id": "attempt:C3",
+        "actor": "agent:test",
+        "data": {
+          "task_id": "task:C3",
+          "status": "cancelled"
+        }
+      }
+    ],
+    "mutation": "Working arrives after stop before inventory; later cancelled report does not resolve conflict"
+  },
+  {
+    "case_id": "N44",
+    "work_id": "work:C3",
+    "attempt_id": "attempt:C3",
+    "task_id": "task:C3",
+    "scope": "synthetic-report-store:C3",
+    "report_id": "report:C3",
+    "actors": {
+      "requester": "requester:test",
+      "executor": "agent:test",
+      "reader": "reader:test",
+      "observer": "observer:test"
+    },
+    "handoff": false,
+    "expected_revision": "R2",
+    "expected_sha256": "671398d2a1fefaf75a0b67c9d0943e9faecc97d24e71a3470acd842cf2a4b55a",
+    "events": [
+      {
+        "tick": 1,
+        "kind": "start",
+        "work_id": "work:C3",
+        "attempt_id": "attempt:C3",
+        "actor": "agent:test",
+        "data": {}
+      },
+      {
+        "tick": 2,
+        "kind": "task",
+        "work_id": "work:C3",
+        "attempt_id": "attempt:C3",
+        "actor": "agent:test",
+        "data": {
+          "task_id": "task:C3",
+          "status": "working"
+        }
+      },
+      {
+        "tick": 3,
+        "kind": "cancel_requested",
+        "work_id": "work:C3",
+        "attempt_id": "attempt:C3",
+        "actor": "requester:test",
+        "data": {
+          "task_id": "task:C3"
+        }
+      },
+      {
+        "tick": 4,
+        "kind": "cancel_ack",
+        "work_id": "work:C3",
+        "attempt_id": "attempt:C3",
+        "actor": "agent:test",
+        "data": {
+          "task_id": "task:C3"
+        }
+      },
+      {
+        "tick": 5,
+        "kind": "task",
+        "work_id": "work:C3",
+        "attempt_id": "attempt:C3",
+        "actor": "agent:test",
+        "data": {
+          "task_id": "task:C3",
+          "status": "cancelled"
+        }
+      },
+      {
+        "tick": 6,
+        "kind": "stop_observed",
+        "work_id": "work:C3",
+        "attempt_id": "attempt:C3",
+        "actor": "observer:test",
+        "data": {}
+      },
+      {
+        "tick": 7,
+        "kind": "effect_inventory",
+        "work_id": "work:C3",
+        "attempt_id": "attempt:C3",
+        "actor": "observer:test",
+        "data": {
+          "scope": "synthetic-report-store:C3",
+          "complete": true,
+          "effects": [
+            "draft_written"
+          ],
+          "open_obligations": [
+            "remove-draft"
+          ]
+        }
+      },
+      {
+        "tick": 8,
+        "kind": "effect_inventory",
+        "work_id": "work:C3",
+        "attempt_id": "attempt:C3",
+        "actor": "observer:test",
+        "data": {
+          "scope": "synthetic-report-store:C3",
+          "complete": true,
+          "effects": [
+            "draft_written"
+          ],
+          "open_obligations": []
+        }
+      }
+    ],
+    "mutation": "Previously observed open cleanup obligation disappears without resolution"
+  },
+  {
+    "case_id": "N45",
+    "work_id": "work:C3",
+    "attempt_id": "attempt:C3",
+    "task_id": "task:C3",
+    "scope": "synthetic-report-store:C3",
+    "report_id": "report:C3",
+    "actors": {
+      "requester": "requester:test",
+      "executor": "agent:test",
+      "reader": "reader:test",
+      "observer": "observer:test"
+    },
+    "handoff": false,
+    "expected_revision": "R2",
+    "expected_sha256": "671398d2a1fefaf75a0b67c9d0943e9faecc97d24e71a3470acd842cf2a4b55a",
+    "events": [
+      {
+        "tick": 1,
+        "kind": "start",
+        "work_id": "work:C3",
+        "attempt_id": "attempt:C3",
+        "actor": "agent:test",
+        "data": {}
+      },
+      {
+        "tick": 2,
+        "kind": "task",
+        "work_id": "work:C3",
+        "attempt_id": "attempt:C3",
+        "actor": "agent:test",
+        "data": {
+          "task_id": "task:C3",
+          "status": "working"
+        }
+      },
+      {
+        "tick": 3,
+        "kind": "cancel_requested",
+        "work_id": "work:C3",
+        "attempt_id": "attempt:C3",
+        "actor": "requester:test",
+        "data": {
+          "task_id": "task:C3"
+        }
+      },
+      {
+        "tick": 4,
+        "kind": "cancel_ack",
+        "work_id": "work:C3",
+        "attempt_id": "attempt:C3",
+        "actor": "agent:test",
+        "data": {
+          "task_id": "task:C3"
+        }
+      },
+      {
+        "tick": 5,
+        "kind": "task",
+        "work_id": "work:C3",
+        "attempt_id": "attempt:C3",
+        "actor": "agent:test",
+        "data": {
+          "task_id": "task:C3",
+          "status": "cancelled"
+        }
+      },
+      {
+        "tick": 6,
+        "kind": "stop_observed",
+        "work_id": "work:C3",
+        "attempt_id": "attempt:C3",
+        "actor": "observer:test",
+        "data": {}
+      },
+      {
+        "tick": 7,
+        "kind": "effect_inventory",
+        "work_id": "work:C3",
+        "attempt_id": "attempt:C3",
+        "actor": "observer:test",
+        "data": {
+          "scope": "synthetic-report-store:C3",
+          "complete": true,
+          "effects": [
+            "draft_written",
+            "unknown"
+          ],
+          "open_obligations": []
+        }
+      },
+      {
+        "tick": 8,
+        "kind": "effect_inventory",
+        "work_id": "work:C3",
+        "attempt_id": "attempt:C3",
+        "actor": "observer:test",
+        "data": {
+          "scope": "synthetic-report-store:C3",
+          "complete": true,
+          "effects": [
+            "draft_written"
+          ],
+          "open_obligations": []
+        }
+      }
+    ],
+    "mutation": "Complete inventory contradictorily contains unknown; later removal lacks correction record"
+  },
+  {
+    "case_id": "N46",
+    "work_id": "work:C3",
+    "attempt_id": "attempt:C3",
+    "task_id": "task:C3",
+    "scope": "synthetic-report-store:C3",
+    "report_id": "report:C3",
+    "actors": {
+      "requester": "requester:test",
+      "executor": "agent:test",
+      "reader": "reader:test",
+      "observer": "observer:test"
+    },
+    "handoff": false,
+    "expected_revision": "R2",
+    "expected_sha256": "671398d2a1fefaf75a0b67c9d0943e9faecc97d24e71a3470acd842cf2a4b55a",
+    "events": [
+      {
+        "tick": 1,
+        "kind": "start",
+        "work_id": "work:C3",
+        "attempt_id": "attempt:C3",
+        "actor": "agent:test",
+        "data": {}
+      },
+      {
+        "tick": 2,
+        "kind": "task",
+        "work_id": "work:C3",
+        "attempt_id": "attempt:C3",
+        "actor": "agent:test",
+        "data": {
+          "task_id": "task:C3",
+          "status": "working"
+        }
+      },
+      {
+        "tick": 3,
+        "kind": "cancel_requested",
+        "work_id": "work:C3",
+        "attempt_id": "attempt:C3",
+        "actor": "requester:test",
+        "data": {
+          "task_id": "task:C3"
+        }
+      },
+      {
+        "tick": 4,
+        "kind": "cancel_ack",
+        "work_id": "work:C3",
+        "attempt_id": "attempt:C3",
+        "actor": "agent:test",
+        "data": {
+          "task_id": "task:C3"
+        }
+      },
+      {
+        "tick": 5,
+        "kind": "task",
+        "work_id": "work:C3",
+        "attempt_id": "attempt:C3",
+        "actor": "agent:test",
+        "data": {
+          "task_id": "task:C3",
+          "status": "cancelled"
+        }
+      },
+      {
+        "tick": 6,
+        "kind": "stop_observed",
+        "work_id": "work:C3",
+        "attempt_id": "attempt:C3",
+        "actor": "observer:test",
+        "data": {}
+      },
+      {
+        "tick": 7,
+        "kind": "effect_inventory",
+        "work_id": "work:C3",
+        "attempt_id": "attempt:C3",
+        "actor": "observer:test",
+        "data": {
+          "scope": "synthetic-report-store:C3",
+          "complete": false,
+          "effects": [
+            "draft_written",
+            "unknown"
+          ],
+          "open_obligations": []
+        }
+      },
+      {
+        "tick": 8,
+        "kind": "effect_inventory",
+        "work_id": "work:C3",
+        "attempt_id": "attempt:C3",
+        "actor": "observer:test",
+        "data": {
+          "scope": "synthetic-report-store:C3",
+          "complete": true,
+          "effects": [
+            "draft_written"
+          ],
+          "open_obligations": []
+        }
+      }
+    ],
+    "mutation": "Incomplete inventory contains unknown; later complete known inventory resolves uncertainty"
+  }
+]
