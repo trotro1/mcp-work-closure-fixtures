@@ -13,6 +13,7 @@ ROLES = {
     "handoff_ack": "executor",
     "start": "executor",
     "task": "executor",
+    "baseline_readback": "reader",
     "readback": "reader",
     "cancel_requested": "requester",
     "cancel_ack": "executor",
@@ -56,6 +57,8 @@ def judge(case: dict, events: list[dict]) -> tuple[str, str]:
     result_tick = None
     readback = None
     matching_readback_seen = False
+    baseline_report = None
+    unexplained_readback = False
     inventory = None
     observed_effects: set[str] = set()
     inventory_conflict = False
@@ -100,13 +103,26 @@ def judge(case: dict, events: list[dict]) -> tuple[str, str]:
                 result_tick = tick
             else:
                 require("result" not in data, "result outside completed task")
-        elif kind == "readback":
+        elif kind in {"baseline_readback", "readback"}:
             require(data["report_id"] == case["report_id"], "wrong report")
             require(data["scope"] == case["scope"], "wrong readback scope")
             require(isinstance(data["revision"], str), "invalid readback revision")
             require(isinstance(data["content"], str), "invalid report content")
-            readback = (tick, data)
-            matching_readback_seen |= readback_matches(case, data)
+            fingerprint = (data["revision"], digest(data["content"]))
+            if kind == "baseline_readback":
+                require(not started and baseline_report is None, "baseline must be a single pre-start observation")
+                baseline_report = fingerprint
+            else:
+                readback = (tick, data)
+                matching_readback_seen |= readback_matches(case, data)
+                # After the start observation, an unclassified report at the
+                # same location may be a delivered effect missing from the
+                # inventory, whether it becomes available before or after the
+                # stop observation. An unchanged pre-start report supplies no
+                # observed difference; the separate complete inventory remains
+                # necessary.
+                if started and fingerprint != baseline_report:
+                    unexplained_readback = True
         elif kind == "cancel_requested":
             require(data["task_id"] == case["task_id"], "wrong cancellation target")
             require(started and not requested and task_status not in TERMINAL, "cancel request order")
@@ -143,7 +159,12 @@ def judge(case: dict, events: list[dict]) -> tuple[str, str]:
         # Competing terminal reports or delivery evidence need another policy.
         if result is not None and result["isError"]:
             return "not_accepted", "none"
-        if task_status in {"completed", "failed"} or matching_readback_seen or continuing_after_stop:
+        if (
+            task_status in {"completed", "failed"}
+            or matching_readback_seen
+            or continuing_after_stop
+            or unexplained_readback
+        ):
             return "pending", "none"
         if (
             ack_before_stop and stopped and inventory and inventory["complete"]

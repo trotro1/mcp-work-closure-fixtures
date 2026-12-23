@@ -48,11 +48,23 @@ N43: PASS (pending/none -> pending/none -> pending/none -> pending/none -> pendi
 N44: PASS (pending/none -> pending/none -> pending/none -> pending/none -> pending/none -> pending/none -> pending/none -> pending/none)
 N45: PASS (pending/none -> pending/none -> pending/none -> pending/none -> pending/none -> pending/none -> pending/none -> pending/none)
 N46: PASS (pending/none -> pending/none -> pending/none -> pending/none -> pending/none -> pending/none -> pending/none -> not_accepted/aborted_candidate)
-CONTROL always-pending: DETECTED; target=('C2', 4); mismatches=40
+N47: PASS (pending/none -> pending/none -> pending/none -> pending/none -> pending/none -> pending/none -> not_accepted/aborted_candidate -> pending/none)
+N48: PASS (pending/none -> pending/none -> pending/none -> pending/none -> pending/none -> pending/none -> pending/none -> not_accepted/aborted_candidate -> not_accepted/aborted_candidate)
+N49: PASS (pending/none -> pending/none -> pending/none -> pending/none -> pending/none -> pending/none -> pending/none -> pending/none -> pending/none)
+N50: PASS (pending/none -> pending/none -> pending/none -> pending/none -> pending/none -> pending/none -> pending/none -> not_accepted/aborted_candidate -> pending/none)
+N51: PASS (pending/none -> pending/none -> pending/none -> pending/none -> pending/none -> pending/none -> pending/none -> not_accepted/aborted_candidate -> pending/none -> pending/none)
+N52: PASS (pending/none -> pending/none -> pending/none -> pending/none -> pending/none -> pending/none -> not_accepted/aborted_candidate -> invalid/none)
+N53: PASS (invalid/none -> invalid/none -> invalid/none -> invalid/none -> invalid/none -> invalid/none -> invalid/none -> invalid/none)
+N54: PASS (pending/none -> pending/none -> pending/none -> pending/none -> pending/none -> pending/none -> not_accepted/aborted_candidate -> pending/none)
+N55: PASS (pending/none -> pending/none -> pending/none -> pending/none -> pending/none -> pending/none -> not_accepted/aborted_candidate -> pending/none -> pending/none)
+N56: PASS (pending/none -> pending/none -> pending/none -> pending/none -> pending/none -> pending/none -> pending/none -> pending/none)
+N57: PASS (pending/none -> pending/none -> pending/none -> pending/none -> pending/none -> pending/none -> pending/none -> pending/none -> pending/none)
+N58: PASS (pending/none -> pending/none -> pending/none -> pending/none -> pending/none -> pending/none -> pending/none -> pending/none -> not_accepted/aborted_candidate)
+CONTROL always-pending: DETECTED; target=('C2', 4); mismatches=58
 CONTROL terminal-is-acceptance: DETECTED; target=('C1', 2); mismatches=51
-CONTROL any-readback-is-acceptance: DETECTED; target=('C2', 3); mismatches=24
-CONTROL cancel-ack-is-abort: DETECTED; target=('C3', 4); mismatches=91
-CONTROL stop-without-inventory-is-abort: DETECTED; target=('C3', 6); mismatches=54
+CONTROL any-readback-is-acceptance: DETECTED; target=('C2', 3); mismatches=40
+CONTROL cancel-ack-is-abort: DETECTED; target=('C3', 4); mismatches=143
+CONTROL stop-without-inventory-is-abort: DETECTED; target=('C3', 6); mismatches=79
 CONTROL handoff-ack-is-acceptance: DETECTED; target=('C4', 2); mismatches=18
 INPUT ERROR PROPAGATION: PASS
-SUMMARY positives=4/4 adversarial=46/46 checkpoints=259/259 controls=6/6 RESULT=PASS
+SUMMARY positives=4/4 adversarial=58/58 checkpoints=363/363 controls=6/6 RESULT=PASS
